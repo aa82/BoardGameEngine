@@ -99,6 +99,7 @@ class SetGame(BlueprintGameDefinition):
             "claim_token": "",
             "claim_table_revision": None,
             "claim_selected_card_ids": [],
+            "claim_selection_revision": 0,
             "last_set_card_ids": [],
             "last_set_player_id": None,
             "last_set_player_name": "",
@@ -106,7 +107,7 @@ class SetGame(BlueprintGameDefinition):
             "deal_vote_revision": int(state.vars.get("table_revision", 0)),
             "last_vote_had_set": None,
             "last_vote_result_text": "",
-            "engine_state_version": 3,
+            "engine_state_version": 4,
         }
         for key, value in defaults.items():
             if key not in state.vars:
@@ -187,8 +188,8 @@ class SetGame(BlueprintGameDefinition):
             changed = True
 
         layout_table(context)
-        if int(state.vars.get("engine_state_version", 0)) != 3:
-            state.vars["engine_state_version"] = 3
+        if int(state.vars.get("engine_state_version", 0)) != 4:
+            state.vars["engine_state_version"] = 4
             changed = True
         return changed
 
@@ -282,6 +283,7 @@ class SetGame(BlueprintGameDefinition):
                     "action_id": "submit_set",
                     "sync_action_id": "update_claim_selection",
                     "selected_ids": shared_selected,
+                    "selection_revision": int(state.vars.get("claim_selection_revision", 0)),
                     "title": "سه کارت SET را انتخاب کن",
                     "help": "انتخاب‌هایت هم‌زمان برای همه بازیکنان نمایش داده می‌شود.",
                     "input_ids": ["card_a", "card_b", "card_c"],
@@ -318,7 +320,7 @@ class SetGame(BlueprintGameDefinition):
         } if last_set_cards else None
         scene["interactions"] = interactions
         scene["handled_action_ids"] = ["call_set", "update_claim_selection", "submit_set", "vote_deal_three"]
-        scene["client_build"] = "11.8.0"
+        scene["client_build"] = "11.9.0"
         return scene
 
     def render_public_state(self, state) -> str:

@@ -409,3 +409,38 @@ body.dragging-piece{touch-action:none;user-select:none}
 .set-history-card{width:min(25%,92px);aspect-ratio:2/3;border-radius:10px;background-color:#fff;background-position:center;background-repeat:no-repeat;background-size:100% 100%;border:1px solid rgba(255,255,255,.34);box-shadow:0 8px 18px rgba(0,0,0,.28)}
 .engine-vote-result{display:block;margin-top:8px;color:var(--good);line-height:1.8}
 @media(max-width:420px){.set-history-cards{gap:7px}.set-history-card{width:29%}}
+
+/* V11.9 stable SET interaction: cards never move, rapid taps are optimistic. */
+.set-scene-card .engine-interactions{
+  min-height:294px;
+  grid-template-rows:minmax(126px,126px) minmax(158px,158px);
+  align-content:start;
+  contain:layout;
+}
+.set-scene-card .engine-interaction{
+  box-sizing:border-box;
+  height:100%;
+  align-content:center;
+  overflow:hidden;
+}
+.physical-selectable,
+.physical-selectable:hover,
+.physical-selectable:focus-visible,
+.physical-selectable.physical-selected{
+  transform:none!important;
+}
+.physical-selectable{
+  transition:box-shadow .1s ease,filter .1s ease,border-color .1s ease!important;
+  -webkit-tap-highlight-color:transparent;
+}
+.physical-board .physical-card{
+  contain:layout paint;
+  transform:none!important;
+  will-change:auto;
+}
+@media(max-width:620px){
+  .set-scene-card .engine-interactions{
+    min-height:340px;
+    grid-template-rows:minmax(150px,150px) minmax(180px,180px);
+  }
+}

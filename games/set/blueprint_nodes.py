@@ -219,6 +219,7 @@ def clear_claim(ctx) -> None:
     ctx.state.vars["claim_token"] = ""
     ctx.state.vars["claim_table_revision"] = None
     ctx.state.vars["claim_selected_card_ids"] = []
+    ctx.state.vars["claim_selection_revision"] = 0
 
 
 def apply_penalty(ctx, user_id: int, reason: str) -> None:
@@ -333,7 +334,7 @@ def setup_table(ctx, node, inputs):
     clear_deal_votes(ctx)
     draw_to_target(ctx, 12)
     bump_table_revision(ctx)
-    ctx.state.vars["engine_state_version"] = 3
+    ctx.state.vars["engine_state_version"] = 4
     ctx.state.vars["last_event_text"] = "بازی شروع شد؛ هر کس SET دید اول دکمه SET! را بزند."
     ctx.log("set_game_started", {"table_count": len(table_card_ids(ctx)), "available_example": first_available_set(ctx)})
     return NodeExecutionResult(exec_output="then")
@@ -352,6 +353,7 @@ def open_claim(ctx, node, inputs):
     ctx.state.vars["claim_token"] = token
     ctx.state.vars["claim_table_revision"] = table_revision(ctx)
     ctx.state.vars["claim_selected_card_ids"] = []
+    ctx.state.vars["claim_selection_revision"] = 0
     ctx.state.vars["last_event_text"] = f"📣 {ctx.player.name} گفت SET! پنج ثانیه فرصت دارد سه کارت را انتخاب کند."
     ctx.state.vars["_action_message"] = "SET برای تو قفل شد؛ ۵ ثانیه وقت داری."
     ctx.log("set_called", {"player_id": ctx.player.user_id, "claim_token": token, "deadline": deadline})
@@ -384,11 +386,22 @@ def update_claim_selection(ctx, node, inputs):
             selected.append(card_id)
         if len(selected) > 3:
             raise ValueError("حداکثر سه کارت قابل انتخاب است.")
+
+    current_revision = int(ctx.state.vars.get("claim_selection_revision", 0))
+    incoming_revision = int(ctx.payload.get("selection_revision") or (current_revision + 1))
+    if incoming_revision < current_revision:
+        ctx.state.vars["_action_message"] = "انتخاب قدیمی نادیده گرفته شد."
+        return NodeExecutionResult(outputs={"ignored": True}, exec_output="then")
+    if incoming_revision == current_revision and selected == selected_claim_card_ids(ctx):
+        ctx.state.vars["_action_message"] = "انتخاب قبلاً همگام شده بود."
+        return NodeExecutionResult(outputs={"ignored": False}, exec_output="then")
+
     ctx.state.vars["claim_selected_card_ids"] = selected
+    ctx.state.vars["claim_selection_revision"] = incoming_revision
     ctx.state.vars["_action_message"] = "انتخاب برای بقیه بازیکنان هم به‌روزرسانی شد."
-    ctx.log("set_claim_selection_updated", {"player_id": claimant_id, "selected": selected})
-    ctx.emit_presentation_event("set_claim_selection_updated", {"player_id": claimant_id, "selected": selected})
-    return NodeExecutionResult(exec_output="then")
+    ctx.log("set_claim_selection_updated", {"player_id": claimant_id, "selected": selected, "selection_revision": incoming_revision})
+    ctx.emit_presentation_event("set_claim_selection_updated", {"player_id": claimant_id, "selected": selected, "selection_revision": incoming_revision})
+    return NodeExecutionResult(outputs={"ignored": False}, exec_output="then")
 
 
 def _finish_failed_claim(ctx, user_id: int, reason: str):

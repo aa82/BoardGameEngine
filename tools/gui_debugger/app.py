@@ -581,6 +581,6 @@ def run() -> None:
     if port != preferred_port:
         print(f"Port {preferred_port} was busy; this build started on port {port} instead.")
     print(f"Open: http://{host}:{port}")
-    print("Expected Mini App badge: Engine UI 11.8.0")
+    print("Expected Mini App badge: Engine UI 11.9.0")
     print("Stop: Ctrl+C\n")
     app.run(host=host, port=port, debug=False, threaded=True, use_reloader=False)

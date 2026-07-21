@@ -1,7 +1,7 @@
 {
   "game_id": "set",
   "title": "SET Blueprint",
-  "version": "11.8.0",
+  "version": "11.9.0",
   "initial_phase_id": "lobby",
   "phase_turns": {
     "lobby": "lobby_turn",
@@ -34,13 +34,14 @@
     "claim_penalty": 1,
     "deal_three_votes": [],
     "deal_vote_revision": 0,
-    "engine_state_version": 3,
+    "engine_state_version": 4,
     "claim_selected_card_ids": [],
     "last_set_card_ids": [],
     "last_set_player_id": null,
     "last_set_player_name": "",
     "last_vote_had_set": null,
-    "last_vote_result_text": ""
+    "last_vote_result_text": "",
+    "claim_selection_revision": 0
   },
   "player_defaults": {
     "score": 0

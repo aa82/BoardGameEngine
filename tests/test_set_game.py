@@ -219,6 +219,65 @@ class SetGameTests(unittest.TestCase):
         scene = self.scene(runtime)
         self.assertNotIn(stale_id, {item["id"] for item in scene["entities"]})
 
+
+    def test_selection_revision_prevents_stale_overwrite(self):
+        runtime = self.make_runtime(seed=2, player_count=2)
+        state = self.call_set(runtime, user_id=1)
+        cards = list(state.vars["table_card_ids"][:3])
+        newest = runtime.perform_action(4242, 1, "P1", "update_claim_selection", {
+            "selected_card_ids": cards,
+            "table_revision": state.vars["table_revision"],
+            "claim_token": state.vars["claim_token"],
+            "selection_revision": 3,
+        })
+        self.assertTrue(newest.ok, msg=newest.message)
+        stale = runtime.perform_action(4242, 1, "P1", "update_claim_selection", {
+            "selected_card_ids": cards[:1],
+            "table_revision": state.vars["table_revision"],
+            "claim_token": state.vars["claim_token"],
+            "selection_revision": 2,
+        })
+        self.assertTrue(stale.ok, msg=stale.message)
+        current = runtime.get_game(4242)
+        self.assertEqual(current.vars["claim_selected_card_ids"], cards)
+        self.assertEqual(current.vars["claim_selection_revision"], 3)
+
+    def test_call_set_and_partial_vote_do_not_move_cards(self):
+        runtime = self.make_runtime(seed=2, player_count=2)
+        state = runtime.get_game(4242)
+        before_ids = list(state.vars["table_card_ids"])
+        before = {card_id: dict(state.entities[card_id].properties["placement"]) for card_id in before_ids}
+        self.assertTrue(runtime.perform_action(4242, 1, "P1", "vote_deal_three").ok)
+        after_vote = runtime.get_game(4242)
+        self.assertEqual(after_vote.vars["table_card_ids"], before_ids)
+        self.assertEqual({card_id: after_vote.entities[card_id].properties["placement"] for card_id in before_ids}, before)
+        self.assertTrue(runtime.perform_action(4242, 1, "P1", "call_set").ok)
+        after_call = runtime.get_game(4242)
+        self.assertEqual(after_call.vars["table_card_ids"], before_ids)
+        self.assertEqual({card_id: after_call.entities[card_id].properties["placement"] for card_id in before_ids}, before)
+
+    def test_frontend_coalesces_rapid_taps_and_keeps_cards_stationary(self):
+        js = Path("tools/gui_debugger/static/miniapp.js").read_text(encoding="utf-8")
+        css = Path("tools/gui_debugger/static/miniapp.css").read_text(encoding="utf-8")
+        self.assertIn("selectionSyncPending", js)
+        self.assertIn("selectionClientRevision", js)
+        self.assertIn("setTimeout(() => { void flushPhysicalSelectionSync(); }, 70)", js)
+        self.assertIn("deferredRealtimeRefresh", js)
+        self.assertIn("capturePhysicalBoardAnchor", js)
+        self.assertIn("versionedAssetUrl", js)
+        self.assertIn('component.client_build && entity.type === "deck"', js)
+        self.assertIn("transform:none!important", css)
+        self.assertIn(".set-scene-card .engine-interactions", css)
+
+    def test_squiggle_assets_use_clean_non_self_intersecting_path(self):
+        assets = list(Path("games/set/assets").glob("card_*_squiggle_*.svg"))
+        self.assertEqual(len(assets), 27)
+        for asset in assets:
+            svg = asset.read_text(encoding="utf-8")
+            self.assertIn('id="shape"', svg)
+            self.assertIn('M 52 18 C 66 4', svg)
+            self.assertNotIn('M 72.80 79.20 C 58.64 62.40', svg)
+
     def test_frontend_uses_engine_dispatcher_not_set_specific_listener(self):
         js = Path("tools/gui_debugger/static/miniapp.js").read_text(encoding="utf-8")
         css = Path("tools/gui_debugger/static/miniapp.css").read_text(encoding="utf-8")

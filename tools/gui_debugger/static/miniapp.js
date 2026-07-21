@@ -1,5 +1,5 @@
 const tg = window.Telegram?.WebApp;
-const MINIAPP_BUILD_VERSION = "11.8.0";
+const MINIAPP_BUILD_VERSION = "11.9.0";
 if (tg) { tg.ready(); tg.expand(); }
 
 const params = new URLSearchParams(window.location.search);
@@ -22,7 +22,12 @@ let socketRetryTimer = null;
 let socketRetryDelay = 700;
 let physicalSelection = { actionId:null, revision:null, claimToken:null, selected:[] };
 let setCountdownTimer = null;
-let selectionSyncChain = Promise.resolve();
+let selectionSyncTimer = null;
+let selectionSyncInFlight = null;
+let selectionSyncPending = null;
+let selectionClientRevision = 0;
+let selectionDirty = false;
+let deferredRealtimeRefresh = false;
 
 function escapeHtml(value) {
   return String(value ?? "")
@@ -100,6 +105,13 @@ function renderCheckersBoard(component) {
   </article>`;
 }
 
+function versionedAssetUrl(value) {
+  const raw = String(value || "");
+  if (!raw || !raw.startsWith("/game-assets/")) return raw;
+  const separator = raw.includes("?") ? "&" : "?";
+  return `${raw}${separator}v=${encodeURIComponent(MINIAPP_BUILD_VERSION)}`;
+}
+
 function entityStyle(entity, board) {
   const appearance = entity.appearance || {};
   const placement = entity.placement || {};
@@ -114,7 +126,7 @@ function entityStyle(entity, board) {
   if (appearance.background) style.push(`background:${appearance.background}`);
   if (appearance.color) style.push(`color:${appearance.color}`);
   if (appearance.border_color) style.push(`border-color:${appearance.border_color}`);
-  if (appearance.image_url) style.push(`background-image:url('${String(appearance.image_url).replaceAll("'", "%27")}')`);
+  if (appearance.image_url) style.push(`background-image:url('${versionedAssetUrl(appearance.image_url).replaceAll("'", "%27")}')`);
   if (appearance.opacity != null) style.push(`opacity:${Number(appearance.opacity)}`);
   if (placement.z_index != null) style.push(`z-index:${Number(placement.z_index)}`);
   return style.join(";");
@@ -161,15 +173,24 @@ function activeSelectionInteraction(component) {
 function ensurePhysicalSelection(interaction) {
   if (!interaction || interaction.kind !== "selection" || !interaction.enabled) {
     physicalSelection = { actionId:null, revision:null, claimToken:null, selected:[] };
+    selectionDirty = false;
+    selectionSyncPending = null;
+    clearTimeout(selectionSyncTimer);
     return;
   }
   const actionId = String(interaction.action_id || "");
   const revision = Number(interaction.table_revision || 0);
   const claimToken = String(interaction.claim_token || "");
+  const sameClaim = physicalSelection.actionId === actionId
+    && physicalSelection.revision === revision
+    && physicalSelection.claimToken === claimToken;
+  if (sameClaim && (selectionDirty || selectionSyncInFlight || selectionSyncPending)) return;
   const serverSelected = Array.isArray(interaction.selected_ids)
     ? interaction.selected_ids.map(String).slice(0, Number(interaction.max_selected || 3))
     : [];
   physicalSelection = { actionId, revision, claimToken, selected:serverSelected };
+  selectionClientRevision = Math.max(selectionClientRevision, Number(interaction.selection_revision || 0));
+  selectionDirty = false;
 }
 
 function renderPhysicalEntity(entity, board, selectionInteraction = null, sharedSelectedIds = []) {
@@ -193,7 +214,7 @@ function renderPhysicalEntity(entity, board, selectionInteraction = null, shared
 
 function renderHistoryCard(card) {
   const appearance = card?.appearance || {};
-  const image = appearance.image_url ? `background-image:url('${String(appearance.image_url).replaceAll("'", "%27")}')` : `background:${appearance.background || "#fff"}`;
+  const image = appearance.image_url ? `background-image:url('${versionedAssetUrl(appearance.image_url).replaceAll("'", "%27")}')` : `background:${appearance.background || "#fff"}`;
   return `<div class="set-history-card" style="${image}" title="${escapeHtml(card?.label || card?.id || "SET card")}"></div>`;
 }
 
@@ -279,12 +300,17 @@ function renderComponentScene(component) {
   boards.forEach(board => entities.filter(entity => entity.id !== board.id && boardFor(entity) === board.id).forEach(entity => attachedIds.add(entity.id)));
   const loose = entities.filter(entity => {
     if (entity.render_self === false || entity.type === "board" || attachedIds.has(entity.id)) return false;
+    if (component.client_build && entity.type === "deck") return false;
     if (entity.type === "card") return false;
     if (entity.type === "zone") return false;
     if (entity.type === "card" && (entityById.get(entity.zone_id)?.type === "deck" || String(entity.zone_id || "").endsWith(":discard"))) return false;
     return true;
   });
-  return `<article class="component-card physical-scene-card" data-engine-scene="1"><div class="physical-scene-head"><h2>${escapeHtml(component.title || "میز بازی")}</h2><span>${entities.filter(item => item.type !== "zone").length} شیء قابل نمایش</span></div>
+  const sceneClass = component.client_build ? " set-scene-card" : "";
+  const visibleObjectCount = component.client_build
+    ? entities.filter(item => item.type === "card").length
+    : entities.filter(item => item.type !== "zone").length;
+  return `<article class="component-card physical-scene-card${sceneClass}" data-engine-scene="1"><div class="physical-scene-head"><h2>${escapeHtml(component.title || "میز بازی")}</h2><span>${visibleObjectCount} شیء قابل نمایش</span></div>
     ${interactions.length ? `<div class="engine-interactions">${interactions.map(renderEngineInteraction).join("")}</div>` : ""}
     <div class="physical-board-list">${boardHtml || `<div class="empty-mini">هنوز Board تعریف نشده است.</div>`}</div>
     ${component.last_set?.cards?.length ? `<section class="set-history"><div class="set-history-head"><strong>آخرین SET</strong><span>${escapeHtml(component.last_set.player_name || "")}</span></div><div class="set-history-cards">${component.last_set.cards.map(renderHistoryCard).join("")}</div></section>` : ""}
@@ -346,17 +372,61 @@ function bindComponentSceneInteractions() {
   refreshEngineCountdowns();
 }
 
-function queuePhysicalSelectionSync(scene) {
+function selectionSyncSnapshot(scene) {
   const toolbar = scene?.querySelector(".engine-selection-interaction");
   const actionId = String(toolbar?.dataset.syncAction || "");
-  if (!toolbar || !actionId) return selectionSyncChain;
-  const payload = {
-    selected_card_ids:[...physicalSelection.selected],
-    table_revision:Number(toolbar.dataset.tableRevision || 0),
-    claim_token:String(toolbar.dataset.claimToken || ""),
+  if (!toolbar || !actionId) return null;
+  return {
+    actionId,
+    payload: {
+      selected_card_ids:[...physicalSelection.selected],
+      table_revision:Number(toolbar.dataset.tableRevision || 0),
+      claim_token:String(toolbar.dataset.claimToken || ""),
+      selection_revision:selectionClientRevision,
+    },
   };
-  selectionSyncChain = selectionSyncChain.catch(() => null).then(() => performAction(actionId, payload, { silent:true, reload:false }));
-  return selectionSyncChain;
+}
+
+function queuePhysicalSelectionSync(scene) {
+  const snapshot = selectionSyncSnapshot(scene);
+  if (!snapshot) return Promise.resolve(null);
+  selectionSyncPending = snapshot;
+  selectionDirty = true;
+  clearTimeout(selectionSyncTimer);
+  selectionSyncTimer = setTimeout(() => { void flushPhysicalSelectionSync(); }, 70);
+  return Promise.resolve(null);
+}
+
+async function flushPhysicalSelectionSync() {
+  clearTimeout(selectionSyncTimer);
+  if (selectionSyncInFlight) return selectionSyncInFlight;
+  const snapshot = selectionSyncPending;
+  if (!snapshot) return null;
+  selectionSyncPending = null;
+  const sentRevision = Number(snapshot.payload.selection_revision || 0);
+  selectionSyncInFlight = performAction(snapshot.actionId, snapshot.payload, { silent:true, reload:false });
+  try {
+    await selectionSyncInFlight;
+  } finally {
+    selectionSyncInFlight = null;
+    if (selectionSyncPending) {
+      return flushPhysicalSelectionSync();
+    }
+    if (sentRevision >= selectionClientRevision) selectionDirty = false;
+    if (deferredRealtimeRefresh) {
+      deferredRealtimeRefresh = false;
+      setTimeout(() => { void loadView({ force:true }); }, 0);
+    }
+  }
+  return null;
+}
+
+async function waitForPhysicalSelectionSync() {
+  clearTimeout(selectionSyncTimer);
+  while (selectionSyncPending || selectionSyncInFlight) {
+    if (selectionSyncPending && !selectionSyncInFlight) await flushPhysicalSelectionSync();
+    else if (selectionSyncInFlight) await selectionSyncInFlight;
+  }
 }
 
 function togglePhysicalSelection(scene, entity) {
@@ -371,6 +441,8 @@ function togglePhysicalSelection(scene, entity) {
   if (index >= 0) physicalSelection.selected.splice(index, 1);
   else if (physicalSelection.selected.length < maxSelected) physicalSelection.selected.push(entityId);
   else return toast(`حداکثر ${maxSelected} کارت می‌توانی انتخاب کنی.`, false);
+  selectionClientRevision += 1;
+  selectionDirty = true;
   tg?.HapticFeedback?.selectionChanged?.();
   updatePhysicalSelectionUI(scene);
   void queuePhysicalSelectionSync(scene);
@@ -415,7 +487,7 @@ async function submitPhysicalSelection(button) {
   inputIds.forEach((inputId, index) => { payload[inputId] = physicalSelection.selected[index]; });
   button.dataset.engineAction = String(toolbar.dataset.interactionAction || "");
   if (feedback) { feedback.dataset.locked = "1"; feedback.textContent = "درخواست در حال بررسی است…"; }
-  await selectionSyncChain.catch(() => null);
+  await waitForPhysicalSelectionSync();
   const result = await dispatchEngineAction(button, payload);
   if (result?.ok) physicalSelection = { actionId:null, revision:null, claimToken:null, selected:[] };
   if (feedback) delete feedback.dataset.locked;
@@ -426,6 +498,8 @@ function handleEngineInteractionClick(event) {
   if (clear) {
     event.preventDefault(); event.stopPropagation();
     physicalSelection.selected = [];
+    selectionClientRevision += 1;
+    selectionDirty = true;
     const scene = clear.closest(".physical-scene-card");
     if (scene) {
       updatePhysicalSelectionUI(scene);
@@ -963,7 +1037,26 @@ function renderAnimationTimeline(events) {
   });
 }
 
+function capturePhysicalBoardAnchor() {
+  const card = document.querySelector('.physical-board .physical-card[data-entity-id]');
+  if (!card) return null;
+  const rect = card.getBoundingClientRect();
+  return { entityId:String(card.dataset.entityId || ''), top:rect.top, left:rect.left };
+}
+
+function restorePhysicalBoardAnchor(anchor) {
+  if (!anchor?.entityId) return;
+  requestAnimationFrame(() => {
+    const card = document.querySelector(`.physical-board .physical-card[data-entity-id="${CSS.escape(anchor.entityId)}"]`);
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const deltaY = rect.top - anchor.top;
+    if (Math.abs(deltaY) > 0.5) window.scrollBy({ top:deltaY, left:0, behavior:'auto' });
+  });
+}
+
 async function renderView(view) {
+  const stableBoardAnchor = capturePhysicalBoardAnchor();
   const eventsToPlay = newPresentationEvents(view);
   currentView = view;
   currentCheckersComponent = null;
@@ -975,6 +1068,7 @@ async function renderView(view) {
   renderAnimationTimeline(view.events || []);
   bindCheckersBoard();
   bindComponentSceneInteractions();
+  restorePhysicalBoardAnchor(stableBoardAnchor);
   await animationManager.play(eventsToPlay);
 }
 
@@ -1047,6 +1141,10 @@ function connectRealtime() {
     try { message = JSON.parse(event.data || "{}"); } catch (_) {}
     if (message.chat_id) activeChatId = Number(message.chat_id);
     if (message.type !== "heartbeat" && message.type !== "connected") {
+      if (selectionDirty || selectionSyncPending || selectionSyncInFlight) {
+        deferredRealtimeRefresh = true;
+        return;
+      }
       if (animationManager.busy) animationManager.skip();
       await loadView({ force:true });
     }
