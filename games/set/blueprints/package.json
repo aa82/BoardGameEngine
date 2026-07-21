@@ -1,0 +1,278 @@
+{
+  "game_id": "set",
+  "title": "SET Blueprint",
+  "version": "11.8.0",
+  "initial_phase_id": "lobby",
+  "phase_turns": {
+    "lobby": "lobby_turn",
+    "playing": "main_turn",
+    "ended": null
+  },
+  "turn_actions": {
+    "lobby_turn": [
+      "join_game",
+      "start_game"
+    ],
+    "main_turn": [
+      "call_set",
+      "update_claim_selection",
+      "submit_set",
+      "vote_deal_three"
+    ]
+  },
+  "game_defaults": {
+    "table_card_ids": [],
+    "last_event_text": "برای شروع بازی، میزبان Start Game را بزند.",
+    "move_number": 0,
+    "table_revision": 0,
+    "active_claim_user_id": null,
+    "active_claim_name": "",
+    "claim_deadline": 0.0,
+    "claim_token": "",
+    "claim_table_revision": null,
+    "claim_seconds": 5.0,
+    "claim_penalty": 1,
+    "deal_three_votes": [],
+    "deal_vote_revision": 0,
+    "engine_state_version": 3,
+    "claim_selected_card_ids": [],
+    "last_set_card_ids": [],
+    "last_set_player_id": null,
+    "last_set_player_name": "",
+    "last_vote_had_set": null,
+    "last_vote_result_text": ""
+  },
+  "player_defaults": {
+    "score": 0
+  },
+  "actions": [
+    {
+      "id": "join_game",
+      "label": "➕ ورود به بازی",
+      "graph_id": "join_game",
+      "guard_ids": [
+        "game_not_started",
+        "actor_not_joined",
+        "capacity_available"
+      ]
+    },
+    {
+      "id": "start_game",
+      "label": "🚀 شروع بازی",
+      "graph_id": "start_game",
+      "guard_ids": [
+        "game_not_started",
+        "host_only",
+        "actor_joined",
+        "minimum_players"
+      ]
+    },
+    {
+      "id": "call_set",
+      "label": "📣 SET!",
+      "graph_id": "call_set",
+      "guard_ids": [
+        "actor_joined",
+        "phase:playing",
+        "set_claim_available"
+      ]
+    },
+    {
+      "id": "update_claim_selection",
+      "label": "همگام‌سازی انتخاب SET",
+      "graph_id": "update_claim_selection",
+      "guard_ids": [
+        "actor_joined",
+        "phase:playing",
+        "set_claim_owner"
+      ]
+    },
+    {
+      "id": "submit_set",
+      "label": "✅ ثبت سه کارت",
+      "graph_id": "submit_set",
+      "guard_ids": [
+        "actor_joined",
+        "phase:playing",
+        "set_claim_owner"
+      ],
+      "input_specs": [
+        {
+          "id": "card_a",
+          "label": "کارت اول",
+          "kind": "text",
+          "data_type": "string",
+          "option_provider_id": "set_table_cards"
+        },
+        {
+          "id": "card_b",
+          "label": "کارت دوم",
+          "kind": "text",
+          "data_type": "string",
+          "option_provider_id": "set_table_cards"
+        },
+        {
+          "id": "card_c",
+          "label": "کارت سوم",
+          "kind": "text",
+          "data_type": "string",
+          "option_provider_id": "set_table_cards"
+        }
+      ]
+    },
+    {
+      "id": "vote_deal_three",
+      "label": "🗳 موافقم ۳ کارت اضافه شود",
+      "graph_id": "vote_deal_three",
+      "guard_ids": [
+        "actor_joined",
+        "phase:playing",
+        "set_can_vote_deal"
+      ]
+    }
+  ],
+  "graph_files": {
+    "join_game": "join_game.json",
+    "start_game": "start_game.json",
+    "call_set": "call_set.json",
+    "submit_set": "submit_set.json",
+    "vote_deal_three": "vote_deal_three.json",
+    "update_claim_selection": "update_claim_selection.json"
+  },
+  "variables": [
+    {
+      "id": "score",
+      "label": "Score",
+      "data_type": "int",
+      "scope": "player",
+      "default": 0
+    },
+    {
+      "id": "table_card_ids",
+      "label": "Table Cards",
+      "data_type": "list[string]",
+      "scope": "game",
+      "default": []
+    },
+    {
+      "id": "last_event_text",
+      "label": "Last Event Text",
+      "data_type": "string",
+      "scope": "game",
+      "default": ""
+    },
+    {
+      "id": "move_number",
+      "label": "Move Number",
+      "data_type": "int",
+      "scope": "game",
+      "default": 0
+    },
+    {
+      "id": "table_revision",
+      "label": "Table Revision",
+      "data_type": "int",
+      "scope": "game",
+      "default": 0
+    },
+    {
+      "id": "active_claim_user_id",
+      "label": "Active Claim User",
+      "data_type": "optional[player_id]",
+      "scope": "game",
+      "default": null
+    },
+    {
+      "id": "active_claim_name",
+      "label": "Active Claim Name",
+      "data_type": "string",
+      "scope": "game",
+      "default": ""
+    },
+    {
+      "id": "claim_deadline",
+      "label": "Claim Deadline",
+      "data_type": "float",
+      "scope": "game",
+      "default": 0.0
+    },
+    {
+      "id": "claim_token",
+      "label": "Claim Token",
+      "data_type": "string",
+      "scope": "game",
+      "default": ""
+    },
+    {
+      "id": "claim_table_revision",
+      "label": "Claim Table Revision",
+      "data_type": "optional[int]",
+      "scope": "game",
+      "default": null
+    },
+    {
+      "id": "deal_three_votes",
+      "label": "Deal Three Votes",
+      "data_type": "list[player_id]",
+      "scope": "game",
+      "default": []
+    },
+    {
+      "id": "deal_vote_revision",
+      "label": "Deal Vote Revision",
+      "data_type": "int",
+      "scope": "game",
+      "default": 0
+    },
+    {
+      "id": "engine_state_version",
+      "label": "Engine State Version",
+      "data_type": "int",
+      "scope": "game",
+      "default": 2
+    },
+    {
+      "id": "claim_selected_card_ids",
+      "label": "Claim Selected Cards",
+      "data_type": "list[string]",
+      "scope": "game",
+      "default": []
+    },
+    {
+      "id": "last_set_card_ids",
+      "label": "Last SET Cards",
+      "data_type": "list[string]",
+      "scope": "game",
+      "default": []
+    },
+    {
+      "id": "last_set_player_id",
+      "label": "Last SET Player",
+      "data_type": "optional[player_id]",
+      "scope": "game",
+      "default": null
+    },
+    {
+      "id": "last_set_player_name",
+      "label": "Last SET Player Name",
+      "data_type": "string",
+      "scope": "game",
+      "default": ""
+    },
+    {
+      "id": "last_vote_had_set",
+      "label": "Last Vote Had SET",
+      "data_type": "optional[bool]",
+      "scope": "game",
+      "default": null
+    },
+    {
+      "id": "last_vote_result_text",
+      "label": "Last Vote Result",
+      "data_type": "string",
+      "scope": "game",
+      "default": ""
+    }
+  ],
+  "component_file": "components.json"
+}

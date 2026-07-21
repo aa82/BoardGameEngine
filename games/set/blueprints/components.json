@@ -1,0 +1,4164 @@
+{
+  "version": "1.0",
+  "components": [
+    {
+      "component_id": "table_board",
+      "component_type": "board",
+      "label": "SET Table",
+      "quantity": 1,
+      "spawn_on_start": true,
+      "prototype_only": false,
+      "owner": null,
+      "zone_id": null,
+      "board_id": null,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 100,
+        "height": 100,
+        "rotation": 0,
+        "z_index": 0
+      },
+      "appearance": {
+        "background": "linear-gradient(160deg,#1f4b36,#0b261b)",
+        "color": "#ffffff",
+        "aspect_ratio": 0.9,
+        "border_color": "#183827"
+      },
+      "properties": {
+        "label": "میز SET",
+        "aspect_ratio": 0.9
+      },
+      "tags": [
+        "table"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Main board for SET."
+    },
+    {
+      "component_id": "table_zone",
+      "component_type": "zone",
+      "label": "Table Cards",
+      "quantity": 1,
+      "spawn_on_start": true,
+      "prototype_only": false,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 2,
+        "y": 4,
+        "width": 96,
+        "height": 92,
+        "rotation": 0,
+        "z_index": 0
+      },
+      "appearance": {
+        "background": "rgba(255,255,255,0.03)",
+        "color": "#d6efe1",
+        "border_color": "rgba(255,255,255,0.08)"
+      },
+      "properties": {
+        "label": "کارت‌های روی میز",
+        "board_id": "table_board",
+        "render_self": false
+      },
+      "tags": [
+        "table"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Cards in play sit here."
+    },
+    {
+      "component_id": "card_1_squiggle_solid_red",
+      "component_type": "card",
+      "label": "1× توپر قرمز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_squiggle_solid_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توپر قرمز موجی",
+        "count": 1,
+        "shape": "squiggle",
+        "shading": "solid",
+        "color": "red",
+        "text": "1× توپر قرمز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_squiggle_solid_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "squiggle",
+        "solid",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_squiggle_solid_purple",
+      "component_type": "card",
+      "label": "1× توپر بنفش موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_squiggle_solid_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توپر بنفش موجی",
+        "count": 1,
+        "shape": "squiggle",
+        "shading": "solid",
+        "color": "purple",
+        "text": "1× توپر بنفش موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_squiggle_solid_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "squiggle",
+        "solid",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_squiggle_solid_green",
+      "component_type": "card",
+      "label": "1× توپر سبز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_squiggle_solid_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توپر سبز موجی",
+        "count": 1,
+        "shape": "squiggle",
+        "shading": "solid",
+        "color": "green",
+        "text": "1× توپر سبز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_squiggle_solid_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "squiggle",
+        "solid",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_squiggle_striped_red",
+      "component_type": "card",
+      "label": "1× خط‌دار قرمز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_squiggle_striped_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× خط‌دار قرمز موجی",
+        "count": 1,
+        "shape": "squiggle",
+        "shading": "striped",
+        "color": "red",
+        "text": "1× خط‌دار قرمز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_squiggle_striped_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "squiggle",
+        "striped",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_squiggle_striped_purple",
+      "component_type": "card",
+      "label": "1× خط‌دار بنفش موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_squiggle_striped_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× خط‌دار بنفش موجی",
+        "count": 1,
+        "shape": "squiggle",
+        "shading": "striped",
+        "color": "purple",
+        "text": "1× خط‌دار بنفش موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_squiggle_striped_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "squiggle",
+        "striped",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_squiggle_striped_green",
+      "component_type": "card",
+      "label": "1× خط‌دار سبز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_squiggle_striped_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× خط‌دار سبز موجی",
+        "count": 1,
+        "shape": "squiggle",
+        "shading": "striped",
+        "color": "green",
+        "text": "1× خط‌دار سبز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_squiggle_striped_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "squiggle",
+        "striped",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_squiggle_open_red",
+      "component_type": "card",
+      "label": "1× توخالی قرمز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_squiggle_open_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توخالی قرمز موجی",
+        "count": 1,
+        "shape": "squiggle",
+        "shading": "open",
+        "color": "red",
+        "text": "1× توخالی قرمز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_squiggle_open_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "squiggle",
+        "open",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_squiggle_open_purple",
+      "component_type": "card",
+      "label": "1× توخالی بنفش موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_squiggle_open_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توخالی بنفش موجی",
+        "count": 1,
+        "shape": "squiggle",
+        "shading": "open",
+        "color": "purple",
+        "text": "1× توخالی بنفش موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_squiggle_open_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "squiggle",
+        "open",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_squiggle_open_green",
+      "component_type": "card",
+      "label": "1× توخالی سبز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_squiggle_open_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توخالی سبز موجی",
+        "count": 1,
+        "shape": "squiggle",
+        "shading": "open",
+        "color": "green",
+        "text": "1× توخالی سبز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_squiggle_open_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "squiggle",
+        "open",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_diamond_solid_red",
+      "component_type": "card",
+      "label": "1× توپر قرمز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_diamond_solid_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توپر قرمز لوزی",
+        "count": 1,
+        "shape": "diamond",
+        "shading": "solid",
+        "color": "red",
+        "text": "1× توپر قرمز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_diamond_solid_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "diamond",
+        "solid",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_diamond_solid_purple",
+      "component_type": "card",
+      "label": "1× توپر بنفش لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_diamond_solid_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توپر بنفش لوزی",
+        "count": 1,
+        "shape": "diamond",
+        "shading": "solid",
+        "color": "purple",
+        "text": "1× توپر بنفش لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_diamond_solid_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "diamond",
+        "solid",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_diamond_solid_green",
+      "component_type": "card",
+      "label": "1× توپر سبز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_diamond_solid_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توپر سبز لوزی",
+        "count": 1,
+        "shape": "diamond",
+        "shading": "solid",
+        "color": "green",
+        "text": "1× توپر سبز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_diamond_solid_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "diamond",
+        "solid",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_diamond_striped_red",
+      "component_type": "card",
+      "label": "1× خط‌دار قرمز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_diamond_striped_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× خط‌دار قرمز لوزی",
+        "count": 1,
+        "shape": "diamond",
+        "shading": "striped",
+        "color": "red",
+        "text": "1× خط‌دار قرمز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_diamond_striped_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "diamond",
+        "striped",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_diamond_striped_purple",
+      "component_type": "card",
+      "label": "1× خط‌دار بنفش لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_diamond_striped_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× خط‌دار بنفش لوزی",
+        "count": 1,
+        "shape": "diamond",
+        "shading": "striped",
+        "color": "purple",
+        "text": "1× خط‌دار بنفش لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_diamond_striped_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "diamond",
+        "striped",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_diamond_striped_green",
+      "component_type": "card",
+      "label": "1× خط‌دار سبز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_diamond_striped_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× خط‌دار سبز لوزی",
+        "count": 1,
+        "shape": "diamond",
+        "shading": "striped",
+        "color": "green",
+        "text": "1× خط‌دار سبز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_diamond_striped_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "diamond",
+        "striped",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_diamond_open_red",
+      "component_type": "card",
+      "label": "1× توخالی قرمز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_diamond_open_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توخالی قرمز لوزی",
+        "count": 1,
+        "shape": "diamond",
+        "shading": "open",
+        "color": "red",
+        "text": "1× توخالی قرمز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_diamond_open_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "diamond",
+        "open",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_diamond_open_purple",
+      "component_type": "card",
+      "label": "1× توخالی بنفش لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_diamond_open_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توخالی بنفش لوزی",
+        "count": 1,
+        "shape": "diamond",
+        "shading": "open",
+        "color": "purple",
+        "text": "1× توخالی بنفش لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_diamond_open_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "diamond",
+        "open",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_diamond_open_green",
+      "component_type": "card",
+      "label": "1× توخالی سبز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_diamond_open_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توخالی سبز لوزی",
+        "count": 1,
+        "shape": "diamond",
+        "shading": "open",
+        "color": "green",
+        "text": "1× توخالی سبز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_diamond_open_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "diamond",
+        "open",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_oval_solid_red",
+      "component_type": "card",
+      "label": "1× توپر قرمز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_oval_solid_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توپر قرمز بیضی",
+        "count": 1,
+        "shape": "oval",
+        "shading": "solid",
+        "color": "red",
+        "text": "1× توپر قرمز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_oval_solid_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "oval",
+        "solid",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_oval_solid_purple",
+      "component_type": "card",
+      "label": "1× توپر بنفش بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_oval_solid_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توپر بنفش بیضی",
+        "count": 1,
+        "shape": "oval",
+        "shading": "solid",
+        "color": "purple",
+        "text": "1× توپر بنفش بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_oval_solid_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "oval",
+        "solid",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_oval_solid_green",
+      "component_type": "card",
+      "label": "1× توپر سبز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_oval_solid_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توپر سبز بیضی",
+        "count": 1,
+        "shape": "oval",
+        "shading": "solid",
+        "color": "green",
+        "text": "1× توپر سبز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_oval_solid_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "oval",
+        "solid",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_oval_striped_red",
+      "component_type": "card",
+      "label": "1× خط‌دار قرمز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_oval_striped_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× خط‌دار قرمز بیضی",
+        "count": 1,
+        "shape": "oval",
+        "shading": "striped",
+        "color": "red",
+        "text": "1× خط‌دار قرمز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_oval_striped_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "oval",
+        "striped",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_oval_striped_purple",
+      "component_type": "card",
+      "label": "1× خط‌دار بنفش بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_oval_striped_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× خط‌دار بنفش بیضی",
+        "count": 1,
+        "shape": "oval",
+        "shading": "striped",
+        "color": "purple",
+        "text": "1× خط‌دار بنفش بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_oval_striped_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "oval",
+        "striped",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_oval_striped_green",
+      "component_type": "card",
+      "label": "1× خط‌دار سبز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_oval_striped_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× خط‌دار سبز بیضی",
+        "count": 1,
+        "shape": "oval",
+        "shading": "striped",
+        "color": "green",
+        "text": "1× خط‌دار سبز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_oval_striped_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "oval",
+        "striped",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_oval_open_red",
+      "component_type": "card",
+      "label": "1× توخالی قرمز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_oval_open_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توخالی قرمز بیضی",
+        "count": 1,
+        "shape": "oval",
+        "shading": "open",
+        "color": "red",
+        "text": "1× توخالی قرمز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_oval_open_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "oval",
+        "open",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_oval_open_purple",
+      "component_type": "card",
+      "label": "1× توخالی بنفش بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_oval_open_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توخالی بنفش بیضی",
+        "count": 1,
+        "shape": "oval",
+        "shading": "open",
+        "color": "purple",
+        "text": "1× توخالی بنفش بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_oval_open_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "oval",
+        "open",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_1_oval_open_green",
+      "component_type": "card",
+      "label": "1× توخالی سبز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_1_oval_open_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "1× توخالی سبز بیضی",
+        "count": 1,
+        "shape": "oval",
+        "shading": "open",
+        "color": "green",
+        "text": "1× توخالی سبز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_1_oval_open_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "1",
+        "oval",
+        "open",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_squiggle_solid_red",
+      "component_type": "card",
+      "label": "2× توپر قرمز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_squiggle_solid_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توپر قرمز موجی",
+        "count": 2,
+        "shape": "squiggle",
+        "shading": "solid",
+        "color": "red",
+        "text": "2× توپر قرمز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_squiggle_solid_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "squiggle",
+        "solid",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_squiggle_solid_purple",
+      "component_type": "card",
+      "label": "2× توپر بنفش موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_squiggle_solid_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توپر بنفش موجی",
+        "count": 2,
+        "shape": "squiggle",
+        "shading": "solid",
+        "color": "purple",
+        "text": "2× توپر بنفش موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_squiggle_solid_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "squiggle",
+        "solid",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_squiggle_solid_green",
+      "component_type": "card",
+      "label": "2× توپر سبز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_squiggle_solid_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توپر سبز موجی",
+        "count": 2,
+        "shape": "squiggle",
+        "shading": "solid",
+        "color": "green",
+        "text": "2× توپر سبز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_squiggle_solid_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "squiggle",
+        "solid",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_squiggle_striped_red",
+      "component_type": "card",
+      "label": "2× خط‌دار قرمز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_squiggle_striped_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× خط‌دار قرمز موجی",
+        "count": 2,
+        "shape": "squiggle",
+        "shading": "striped",
+        "color": "red",
+        "text": "2× خط‌دار قرمز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_squiggle_striped_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "squiggle",
+        "striped",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_squiggle_striped_purple",
+      "component_type": "card",
+      "label": "2× خط‌دار بنفش موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_squiggle_striped_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× خط‌دار بنفش موجی",
+        "count": 2,
+        "shape": "squiggle",
+        "shading": "striped",
+        "color": "purple",
+        "text": "2× خط‌دار بنفش موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_squiggle_striped_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "squiggle",
+        "striped",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_squiggle_striped_green",
+      "component_type": "card",
+      "label": "2× خط‌دار سبز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_squiggle_striped_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× خط‌دار سبز موجی",
+        "count": 2,
+        "shape": "squiggle",
+        "shading": "striped",
+        "color": "green",
+        "text": "2× خط‌دار سبز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_squiggle_striped_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "squiggle",
+        "striped",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_squiggle_open_red",
+      "component_type": "card",
+      "label": "2× توخالی قرمز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_squiggle_open_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توخالی قرمز موجی",
+        "count": 2,
+        "shape": "squiggle",
+        "shading": "open",
+        "color": "red",
+        "text": "2× توخالی قرمز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_squiggle_open_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "squiggle",
+        "open",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_squiggle_open_purple",
+      "component_type": "card",
+      "label": "2× توخالی بنفش موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_squiggle_open_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توخالی بنفش موجی",
+        "count": 2,
+        "shape": "squiggle",
+        "shading": "open",
+        "color": "purple",
+        "text": "2× توخالی بنفش موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_squiggle_open_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "squiggle",
+        "open",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_squiggle_open_green",
+      "component_type": "card",
+      "label": "2× توخالی سبز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_squiggle_open_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توخالی سبز موجی",
+        "count": 2,
+        "shape": "squiggle",
+        "shading": "open",
+        "color": "green",
+        "text": "2× توخالی سبز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_squiggle_open_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "squiggle",
+        "open",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_diamond_solid_red",
+      "component_type": "card",
+      "label": "2× توپر قرمز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_diamond_solid_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توپر قرمز لوزی",
+        "count": 2,
+        "shape": "diamond",
+        "shading": "solid",
+        "color": "red",
+        "text": "2× توپر قرمز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_diamond_solid_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "diamond",
+        "solid",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_diamond_solid_purple",
+      "component_type": "card",
+      "label": "2× توپر بنفش لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_diamond_solid_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توپر بنفش لوزی",
+        "count": 2,
+        "shape": "diamond",
+        "shading": "solid",
+        "color": "purple",
+        "text": "2× توپر بنفش لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_diamond_solid_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "diamond",
+        "solid",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_diamond_solid_green",
+      "component_type": "card",
+      "label": "2× توپر سبز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_diamond_solid_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توپر سبز لوزی",
+        "count": 2,
+        "shape": "diamond",
+        "shading": "solid",
+        "color": "green",
+        "text": "2× توپر سبز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_diamond_solid_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "diamond",
+        "solid",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_diamond_striped_red",
+      "component_type": "card",
+      "label": "2× خط‌دار قرمز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_diamond_striped_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× خط‌دار قرمز لوزی",
+        "count": 2,
+        "shape": "diamond",
+        "shading": "striped",
+        "color": "red",
+        "text": "2× خط‌دار قرمز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_diamond_striped_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "diamond",
+        "striped",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_diamond_striped_purple",
+      "component_type": "card",
+      "label": "2× خط‌دار بنفش لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_diamond_striped_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× خط‌دار بنفش لوزی",
+        "count": 2,
+        "shape": "diamond",
+        "shading": "striped",
+        "color": "purple",
+        "text": "2× خط‌دار بنفش لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_diamond_striped_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "diamond",
+        "striped",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_diamond_striped_green",
+      "component_type": "card",
+      "label": "2× خط‌دار سبز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_diamond_striped_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× خط‌دار سبز لوزی",
+        "count": 2,
+        "shape": "diamond",
+        "shading": "striped",
+        "color": "green",
+        "text": "2× خط‌دار سبز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_diamond_striped_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "diamond",
+        "striped",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_diamond_open_red",
+      "component_type": "card",
+      "label": "2× توخالی قرمز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_diamond_open_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توخالی قرمز لوزی",
+        "count": 2,
+        "shape": "diamond",
+        "shading": "open",
+        "color": "red",
+        "text": "2× توخالی قرمز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_diamond_open_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "diamond",
+        "open",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_diamond_open_purple",
+      "component_type": "card",
+      "label": "2× توخالی بنفش لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_diamond_open_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توخالی بنفش لوزی",
+        "count": 2,
+        "shape": "diamond",
+        "shading": "open",
+        "color": "purple",
+        "text": "2× توخالی بنفش لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_diamond_open_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "diamond",
+        "open",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_diamond_open_green",
+      "component_type": "card",
+      "label": "2× توخالی سبز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_diamond_open_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توخالی سبز لوزی",
+        "count": 2,
+        "shape": "diamond",
+        "shading": "open",
+        "color": "green",
+        "text": "2× توخالی سبز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_diamond_open_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "diamond",
+        "open",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_oval_solid_red",
+      "component_type": "card",
+      "label": "2× توپر قرمز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_oval_solid_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توپر قرمز بیضی",
+        "count": 2,
+        "shape": "oval",
+        "shading": "solid",
+        "color": "red",
+        "text": "2× توپر قرمز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_oval_solid_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "oval",
+        "solid",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_oval_solid_purple",
+      "component_type": "card",
+      "label": "2× توپر بنفش بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_oval_solid_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توپر بنفش بیضی",
+        "count": 2,
+        "shape": "oval",
+        "shading": "solid",
+        "color": "purple",
+        "text": "2× توپر بنفش بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_oval_solid_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "oval",
+        "solid",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_oval_solid_green",
+      "component_type": "card",
+      "label": "2× توپر سبز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_oval_solid_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توپر سبز بیضی",
+        "count": 2,
+        "shape": "oval",
+        "shading": "solid",
+        "color": "green",
+        "text": "2× توپر سبز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_oval_solid_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "oval",
+        "solid",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_oval_striped_red",
+      "component_type": "card",
+      "label": "2× خط‌دار قرمز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_oval_striped_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× خط‌دار قرمز بیضی",
+        "count": 2,
+        "shape": "oval",
+        "shading": "striped",
+        "color": "red",
+        "text": "2× خط‌دار قرمز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_oval_striped_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "oval",
+        "striped",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_oval_striped_purple",
+      "component_type": "card",
+      "label": "2× خط‌دار بنفش بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_oval_striped_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× خط‌دار بنفش بیضی",
+        "count": 2,
+        "shape": "oval",
+        "shading": "striped",
+        "color": "purple",
+        "text": "2× خط‌دار بنفش بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_oval_striped_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "oval",
+        "striped",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_oval_striped_green",
+      "component_type": "card",
+      "label": "2× خط‌دار سبز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_oval_striped_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× خط‌دار سبز بیضی",
+        "count": 2,
+        "shape": "oval",
+        "shading": "striped",
+        "color": "green",
+        "text": "2× خط‌دار سبز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_oval_striped_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "oval",
+        "striped",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_oval_open_red",
+      "component_type": "card",
+      "label": "2× توخالی قرمز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_oval_open_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توخالی قرمز بیضی",
+        "count": 2,
+        "shape": "oval",
+        "shading": "open",
+        "color": "red",
+        "text": "2× توخالی قرمز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_oval_open_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "oval",
+        "open",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_oval_open_purple",
+      "component_type": "card",
+      "label": "2× توخالی بنفش بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_oval_open_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توخالی بنفش بیضی",
+        "count": 2,
+        "shape": "oval",
+        "shading": "open",
+        "color": "purple",
+        "text": "2× توخالی بنفش بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_oval_open_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "oval",
+        "open",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_2_oval_open_green",
+      "component_type": "card",
+      "label": "2× توخالی سبز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_2_oval_open_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "2× توخالی سبز بیضی",
+        "count": 2,
+        "shape": "oval",
+        "shading": "open",
+        "color": "green",
+        "text": "2× توخالی سبز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_2_oval_open_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "2",
+        "oval",
+        "open",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_squiggle_solid_red",
+      "component_type": "card",
+      "label": "3× توپر قرمز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_squiggle_solid_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توپر قرمز موجی",
+        "count": 3,
+        "shape": "squiggle",
+        "shading": "solid",
+        "color": "red",
+        "text": "3× توپر قرمز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_squiggle_solid_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "squiggle",
+        "solid",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_squiggle_solid_purple",
+      "component_type": "card",
+      "label": "3× توپر بنفش موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_squiggle_solid_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توپر بنفش موجی",
+        "count": 3,
+        "shape": "squiggle",
+        "shading": "solid",
+        "color": "purple",
+        "text": "3× توپر بنفش موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_squiggle_solid_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "squiggle",
+        "solid",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_squiggle_solid_green",
+      "component_type": "card",
+      "label": "3× توپر سبز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_squiggle_solid_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توپر سبز موجی",
+        "count": 3,
+        "shape": "squiggle",
+        "shading": "solid",
+        "color": "green",
+        "text": "3× توپر سبز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_squiggle_solid_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "squiggle",
+        "solid",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_squiggle_striped_red",
+      "component_type": "card",
+      "label": "3× خط‌دار قرمز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_squiggle_striped_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× خط‌دار قرمز موجی",
+        "count": 3,
+        "shape": "squiggle",
+        "shading": "striped",
+        "color": "red",
+        "text": "3× خط‌دار قرمز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_squiggle_striped_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "squiggle",
+        "striped",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_squiggle_striped_purple",
+      "component_type": "card",
+      "label": "3× خط‌دار بنفش موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_squiggle_striped_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× خط‌دار بنفش موجی",
+        "count": 3,
+        "shape": "squiggle",
+        "shading": "striped",
+        "color": "purple",
+        "text": "3× خط‌دار بنفش موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_squiggle_striped_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "squiggle",
+        "striped",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_squiggle_striped_green",
+      "component_type": "card",
+      "label": "3× خط‌دار سبز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_squiggle_striped_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× خط‌دار سبز موجی",
+        "count": 3,
+        "shape": "squiggle",
+        "shading": "striped",
+        "color": "green",
+        "text": "3× خط‌دار سبز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_squiggle_striped_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "squiggle",
+        "striped",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_squiggle_open_red",
+      "component_type": "card",
+      "label": "3× توخالی قرمز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_squiggle_open_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توخالی قرمز موجی",
+        "count": 3,
+        "shape": "squiggle",
+        "shading": "open",
+        "color": "red",
+        "text": "3× توخالی قرمز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_squiggle_open_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "squiggle",
+        "open",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_squiggle_open_purple",
+      "component_type": "card",
+      "label": "3× توخالی بنفش موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_squiggle_open_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توخالی بنفش موجی",
+        "count": 3,
+        "shape": "squiggle",
+        "shading": "open",
+        "color": "purple",
+        "text": "3× توخالی بنفش موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_squiggle_open_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "squiggle",
+        "open",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_squiggle_open_green",
+      "component_type": "card",
+      "label": "3× توخالی سبز موجی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_squiggle_open_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توخالی سبز موجی",
+        "count": 3,
+        "shape": "squiggle",
+        "shading": "open",
+        "color": "green",
+        "text": "3× توخالی سبز موجی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_squiggle_open_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "squiggle",
+        "open",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_diamond_solid_red",
+      "component_type": "card",
+      "label": "3× توپر قرمز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_diamond_solid_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توپر قرمز لوزی",
+        "count": 3,
+        "shape": "diamond",
+        "shading": "solid",
+        "color": "red",
+        "text": "3× توپر قرمز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_diamond_solid_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "diamond",
+        "solid",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_diamond_solid_purple",
+      "component_type": "card",
+      "label": "3× توپر بنفش لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_diamond_solid_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توپر بنفش لوزی",
+        "count": 3,
+        "shape": "diamond",
+        "shading": "solid",
+        "color": "purple",
+        "text": "3× توپر بنفش لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_diamond_solid_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "diamond",
+        "solid",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_diamond_solid_green",
+      "component_type": "card",
+      "label": "3× توپر سبز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_diamond_solid_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توپر سبز لوزی",
+        "count": 3,
+        "shape": "diamond",
+        "shading": "solid",
+        "color": "green",
+        "text": "3× توپر سبز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_diamond_solid_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "diamond",
+        "solid",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_diamond_striped_red",
+      "component_type": "card",
+      "label": "3× خط‌دار قرمز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_diamond_striped_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× خط‌دار قرمز لوزی",
+        "count": 3,
+        "shape": "diamond",
+        "shading": "striped",
+        "color": "red",
+        "text": "3× خط‌دار قرمز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_diamond_striped_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "diamond",
+        "striped",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_diamond_striped_purple",
+      "component_type": "card",
+      "label": "3× خط‌دار بنفش لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_diamond_striped_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× خط‌دار بنفش لوزی",
+        "count": 3,
+        "shape": "diamond",
+        "shading": "striped",
+        "color": "purple",
+        "text": "3× خط‌دار بنفش لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_diamond_striped_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "diamond",
+        "striped",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_diamond_striped_green",
+      "component_type": "card",
+      "label": "3× خط‌دار سبز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_diamond_striped_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× خط‌دار سبز لوزی",
+        "count": 3,
+        "shape": "diamond",
+        "shading": "striped",
+        "color": "green",
+        "text": "3× خط‌دار سبز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_diamond_striped_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "diamond",
+        "striped",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_diamond_open_red",
+      "component_type": "card",
+      "label": "3× توخالی قرمز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_diamond_open_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توخالی قرمز لوزی",
+        "count": 3,
+        "shape": "diamond",
+        "shading": "open",
+        "color": "red",
+        "text": "3× توخالی قرمز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_diamond_open_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "diamond",
+        "open",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_diamond_open_purple",
+      "component_type": "card",
+      "label": "3× توخالی بنفش لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_diamond_open_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توخالی بنفش لوزی",
+        "count": 3,
+        "shape": "diamond",
+        "shading": "open",
+        "color": "purple",
+        "text": "3× توخالی بنفش لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_diamond_open_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "diamond",
+        "open",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_diamond_open_green",
+      "component_type": "card",
+      "label": "3× توخالی سبز لوزی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_diamond_open_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توخالی سبز لوزی",
+        "count": 3,
+        "shape": "diamond",
+        "shading": "open",
+        "color": "green",
+        "text": "3× توخالی سبز لوزی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_diamond_open_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "diamond",
+        "open",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_oval_solid_red",
+      "component_type": "card",
+      "label": "3× توپر قرمز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_oval_solid_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توپر قرمز بیضی",
+        "count": 3,
+        "shape": "oval",
+        "shading": "solid",
+        "color": "red",
+        "text": "3× توپر قرمز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_oval_solid_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "oval",
+        "solid",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_oval_solid_purple",
+      "component_type": "card",
+      "label": "3× توپر بنفش بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_oval_solid_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توپر بنفش بیضی",
+        "count": 3,
+        "shape": "oval",
+        "shading": "solid",
+        "color": "purple",
+        "text": "3× توپر بنفش بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_oval_solid_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "oval",
+        "solid",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_oval_solid_green",
+      "component_type": "card",
+      "label": "3× توپر سبز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_oval_solid_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توپر سبز بیضی",
+        "count": 3,
+        "shape": "oval",
+        "shading": "solid",
+        "color": "green",
+        "text": "3× توپر سبز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_oval_solid_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "oval",
+        "solid",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_oval_striped_red",
+      "component_type": "card",
+      "label": "3× خط‌دار قرمز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_oval_striped_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× خط‌دار قرمز بیضی",
+        "count": 3,
+        "shape": "oval",
+        "shading": "striped",
+        "color": "red",
+        "text": "3× خط‌دار قرمز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_oval_striped_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "oval",
+        "striped",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_oval_striped_purple",
+      "component_type": "card",
+      "label": "3× خط‌دار بنفش بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_oval_striped_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× خط‌دار بنفش بیضی",
+        "count": 3,
+        "shape": "oval",
+        "shading": "striped",
+        "color": "purple",
+        "text": "3× خط‌دار بنفش بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_oval_striped_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "oval",
+        "striped",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_oval_striped_green",
+      "component_type": "card",
+      "label": "3× خط‌دار سبز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_oval_striped_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× خط‌دار سبز بیضی",
+        "count": 3,
+        "shape": "oval",
+        "shading": "striped",
+        "color": "green",
+        "text": "3× خط‌دار سبز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_oval_striped_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "oval",
+        "striped",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_oval_open_red",
+      "component_type": "card",
+      "label": "3× توخالی قرمز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_oval_open_red.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توخالی قرمز بیضی",
+        "count": 3,
+        "shape": "oval",
+        "shading": "open",
+        "color": "red",
+        "text": "3× توخالی قرمز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_oval_open_red.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "oval",
+        "open",
+        "red"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_oval_open_purple",
+      "component_type": "card",
+      "label": "3× توخالی بنفش بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_oval_open_purple.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توخالی بنفش بیضی",
+        "count": 3,
+        "shape": "oval",
+        "shading": "open",
+        "color": "purple",
+        "text": "3× توخالی بنفش بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_oval_open_purple.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "oval",
+        "open",
+        "purple"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "card_3_oval_open_green",
+      "component_type": "card",
+      "label": "3× توخالی سبز بیضی",
+      "quantity": 1,
+      "spawn_on_start": false,
+      "prototype_only": true,
+      "owner": null,
+      "zone_id": null,
+      "board_id": "table_board",
+      "placement": {
+        "x": 10,
+        "y": 10,
+        "width": 18,
+        "height": 26,
+        "rotation": 0,
+        "z_index": 2
+      },
+      "appearance": {
+        "background": "#ffffff",
+        "color": "#162033",
+        "image_url": "/game-assets/set/card_3_oval_open_green.svg",
+        "border_color": "#b7b7b7"
+      },
+      "properties": {
+        "label": "3× توخالی سبز بیضی",
+        "count": 3,
+        "shape": "oval",
+        "shading": "open",
+        "color": "green",
+        "text": "3× توخالی سبز بیضی",
+        "face_up": true,
+        "front_image_url": "/game-assets/set/card_3_oval_open_green.svg"
+      },
+      "tags": [
+        "set-card",
+        "3",
+        "oval",
+        "open",
+        "green"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [],
+      "notes": "Prototype card definition for SET."
+    },
+    {
+      "component_id": "main_deck",
+      "component_type": "deck",
+      "label": "SET Deck",
+      "quantity": 1,
+      "spawn_on_start": true,
+      "prototype_only": false,
+      "owner": null,
+      "zone_id": null,
+      "board_id": null,
+      "placement": {
+        "x": 0,
+        "y": 0,
+        "width": 14,
+        "height": 20,
+        "rotation": 0,
+        "z_index": 1
+      },
+      "appearance": {
+        "background": "linear-gradient(145deg,#f1f1f1,#d8d8d8)",
+        "color": "#162033",
+        "border_color": "#aaaaaa"
+      },
+      "properties": {
+        "label": "SET Deck",
+        "draw_from": "top",
+        "auto_shuffle": true
+      },
+      "tags": [
+        "deck"
+      ],
+      "private_to": [],
+      "faces": [],
+      "deck_cards": [
+        {
+          "card_id": "card_1_squiggle_solid_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_squiggle_solid_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_squiggle_solid_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_squiggle_striped_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_squiggle_striped_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_squiggle_striped_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_squiggle_open_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_squiggle_open_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_squiggle_open_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_diamond_solid_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_diamond_solid_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_diamond_solid_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_diamond_striped_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_diamond_striped_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_diamond_striped_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_diamond_open_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_diamond_open_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_diamond_open_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_oval_solid_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_oval_solid_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_oval_solid_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_oval_striped_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_oval_striped_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_oval_striped_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_oval_open_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_oval_open_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_1_oval_open_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_squiggle_solid_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_squiggle_solid_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_squiggle_solid_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_squiggle_striped_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_squiggle_striped_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_squiggle_striped_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_squiggle_open_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_squiggle_open_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_squiggle_open_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_diamond_solid_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_diamond_solid_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_diamond_solid_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_diamond_striped_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_diamond_striped_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_diamond_striped_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_diamond_open_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_diamond_open_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_diamond_open_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_oval_solid_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_oval_solid_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_oval_solid_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_oval_striped_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_oval_striped_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_oval_striped_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_oval_open_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_oval_open_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_2_oval_open_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_squiggle_solid_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_squiggle_solid_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_squiggle_solid_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_squiggle_striped_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_squiggle_striped_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_squiggle_striped_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_squiggle_open_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_squiggle_open_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_squiggle_open_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_diamond_solid_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_diamond_solid_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_diamond_solid_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_diamond_striped_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_diamond_striped_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_diamond_striped_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_diamond_open_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_diamond_open_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_diamond_open_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_oval_solid_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_oval_solid_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_oval_solid_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_oval_striped_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_oval_striped_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_oval_striped_green",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_oval_open_red",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_oval_open_purple",
+          "quantity": 1
+        },
+        {
+          "card_id": "card_3_oval_open_green",
+          "quantity": 1
+        }
+      ],
+      "notes": "Authoritative deck containing all 81 SET cards."
+    }
+  ]
+}

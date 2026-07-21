@@ -1,0 +1,141 @@
+{
+  "graph_id": "resolve_night",
+  "title": "Resolve Night",
+  "kind": "procedure",
+  "version": "1.0",
+  "input_types": {},
+  "output_types": {},
+  "notes": "Blueprint-first Mafia flow",
+  "nodes": [
+    {
+      "id": "input",
+      "type_id": "graph.input",
+      "title": "Resolve Night Input",
+      "position": {
+        "x": 40,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "resolve",
+      "type_id": "mafia.resolve_night",
+      "title": "Resolve Attack",
+      "position": {
+        "x": 350,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "branch",
+      "type_id": "flow.branch",
+      "title": "Game Ended?",
+      "position": {
+        "x": 680,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "done_end",
+      "type_id": "graph.output",
+      "title": "Ended",
+      "position": {
+        "x": 1010,
+        "y": 80
+      },
+      "config": {}
+    },
+    {
+      "id": "day",
+      "type_id": "mafia.begin_day",
+      "title": "Prepare Day",
+      "position": {
+        "x": 1010,
+        "y": 350
+      },
+      "config": {}
+    },
+    {
+      "id": "phase",
+      "type_id": "state.set_phase",
+      "title": "Enter Day Vote",
+      "position": {
+        "x": 1330,
+        "y": 350
+      },
+      "config": {
+        "phase_id": "day_vote"
+      }
+    },
+    {
+      "id": "done_day",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1650,
+        "y": 350
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "input",
+      "source_pin_id": "then",
+      "target_node_id": "resolve",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "resolve",
+      "source_pin_id": "then",
+      "target_node_id": "branch",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d1",
+      "kind": "data",
+      "source_node_id": "resolve",
+      "source_pin_id": "ended",
+      "target_node_id": "branch",
+      "target_pin_id": "condition"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "branch",
+      "source_pin_id": "true",
+      "target_node_id": "done_end",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e4",
+      "kind": "exec",
+      "source_node_id": "branch",
+      "source_pin_id": "false",
+      "target_node_id": "day",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e5",
+      "kind": "exec",
+      "source_node_id": "day",
+      "source_pin_id": "then",
+      "target_node_id": "phase",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e6",
+      "kind": "exec",
+      "source_node_id": "phase",
+      "source_pin_id": "then",
+      "target_node_id": "done_day",
+      "target_pin_id": "exec"
+    }
+  ]
+}

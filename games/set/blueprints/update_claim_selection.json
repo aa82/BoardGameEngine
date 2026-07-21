@@ -1,0 +1,59 @@
+{
+  "graph_id": "update_claim_selection",
+  "title": "Share Current SET Selection",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Selection Changed",
+      "position": {
+        "x": 60,
+        "y": 180
+      },
+      "config": {
+        "action_id": "update_claim_selection"
+      }
+    },
+    {
+      "id": "sync",
+      "type_id": "set.update_claim_selection",
+      "title": "Store Shared Selection",
+      "position": {
+        "x": 360,
+        "y": 180
+      },
+      "config": {}
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 690,
+        "y": 180
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "sync",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "sync",
+      "source_pin_id": "then",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

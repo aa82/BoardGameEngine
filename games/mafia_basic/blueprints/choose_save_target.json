@@ -1,0 +1,173 @@
+{
+  "graph_id": "choose_save_target",
+  "title": "Doctor Save",
+  "kind": "action",
+  "version": "1.0",
+  "input_types": {},
+  "output_types": {},
+  "notes": "Blueprint-first Mafia flow",
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Doctor Save",
+      "position": {
+        "x": 40,
+        "y": 220
+      },
+      "config": {
+        "action_id": "choose_save_target"
+      }
+    },
+    {
+      "id": "target",
+      "type_id": "data.payload_get",
+      "title": "Get Target",
+      "position": {
+        "x": 260,
+        "y": 40
+      },
+      "config": {
+        "key": "target_player"
+      }
+    },
+    {
+      "id": "record",
+      "type_id": "mafia.record_save",
+      "title": "Record Save",
+      "position": {
+        "x": 360,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "detective",
+      "type_id": "flow.branch",
+      "title": "Detective Alive?",
+      "position": {
+        "x": 700,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "set_detective",
+      "type_id": "state.set_phase",
+      "title": "Detective Phase",
+      "position": {
+        "x": 1030,
+        "y": 100
+      },
+      "config": {
+        "phase_id": "night_detective"
+      }
+    },
+    {
+      "id": "done_detective",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1350,
+        "y": 100
+      },
+      "config": {}
+    },
+    {
+      "id": "resolve",
+      "type_id": "blueprint.call_subgraph",
+      "title": "Resolve Night",
+      "position": {
+        "x": 1030,
+        "y": 350
+      },
+      "config": {
+        "graph_id": "resolve_night"
+      }
+    },
+    {
+      "id": "done_resolve",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1350,
+        "y": 350
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "record",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d1",
+      "kind": "data",
+      "source_node_id": "event",
+      "source_pin_id": "payload",
+      "target_node_id": "target",
+      "target_pin_id": "payload"
+    },
+    {
+      "id": "d2",
+      "kind": "data",
+      "source_node_id": "target",
+      "source_pin_id": "value",
+      "target_node_id": "record",
+      "target_pin_id": "target_player"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "record",
+      "source_pin_id": "then",
+      "target_node_id": "detective",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d3",
+      "kind": "data",
+      "source_node_id": "record",
+      "source_pin_id": "has_detective",
+      "target_node_id": "detective",
+      "target_pin_id": "condition"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "detective",
+      "source_pin_id": "true",
+      "target_node_id": "set_detective",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e4",
+      "kind": "exec",
+      "source_node_id": "set_detective",
+      "source_pin_id": "then",
+      "target_node_id": "done_detective",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e5",
+      "kind": "exec",
+      "source_node_id": "detective",
+      "source_pin_id": "false",
+      "target_node_id": "resolve",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e6",
+      "kind": "exec",
+      "source_node_id": "resolve",
+      "source_pin_id": "then",
+      "target_node_id": "done_resolve",
+      "target_pin_id": "exec"
+    }
+  ]
+}

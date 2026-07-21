@@ -1,0 +1,8 @@
+import sys
+
+project_home = "/home/Alirezaazr/boardgame_bot/boardgame_bot/boardgame_engine_5level_bot_v3_pythonanywhere_webhook"
+
+if project_home not in sys.path:
+    sys.path.insert(0, project_home)
+
+from webapp import application

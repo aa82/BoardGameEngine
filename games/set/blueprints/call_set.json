@@ -1,0 +1,111 @@
+{
+  "graph_id": "call_set",
+  "title": "Call SET And Start Five Second Window",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On SET Button",
+      "position": {
+        "x": 60,
+        "y": 220
+      },
+      "config": {
+        "action_id": "call_set"
+      }
+    },
+    {
+      "id": "open",
+      "type_id": "set.open_claim",
+      "title": "Lock First Player",
+      "position": {
+        "x": 340,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "wait",
+      "type_id": "wait.timer",
+      "title": "Wait 5 Seconds",
+      "position": {
+        "x": 650,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "expire",
+      "type_id": "set.expire_claim",
+      "title": "Penalty If Still Active",
+      "position": {
+        "x": 970,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1270,
+        "y": 220
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "open",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "open",
+      "source_pin_id": "then",
+      "target_node_id": "wait",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d1",
+      "kind": "data",
+      "source_node_id": "open",
+      "source_pin_id": "duration_seconds",
+      "target_node_id": "wait",
+      "target_pin_id": "seconds"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "wait",
+      "source_pin_id": "then",
+      "target_node_id": "expire",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d2",
+      "kind": "data",
+      "source_node_id": "open",
+      "source_pin_id": "claim_token",
+      "target_node_id": "expire",
+      "target_pin_id": "claim_token"
+    },
+    {
+      "id": "e4",
+      "kind": "exec",
+      "source_node_id": "expire",
+      "source_pin_id": "then",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

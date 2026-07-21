@@ -1,0 +1,79 @@
+{
+  "graph_id": "start_game",
+  "title": "Start Race",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Start Game",
+      "position": {
+        "x": 60,
+        "y": 180
+      },
+      "config": {
+        "action_id": "start_game"
+      }
+    },
+    {
+      "id": "init",
+      "type_id": "simple_race.start_game",
+      "title": "Initialize Race",
+      "position": {
+        "x": 340,
+        "y": 180
+      },
+      "config": {}
+    },
+    {
+      "id": "phase",
+      "type_id": "state.set_phase",
+      "title": "Enter Race Phase",
+      "position": {
+        "x": 650,
+        "y": 180
+      },
+      "config": {
+        "phase_id": "race"
+      }
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 960,
+        "y": 180
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "init",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "init",
+      "source_pin_id": "then",
+      "target_node_id": "phase",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "phase",
+      "source_pin_id": "then",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

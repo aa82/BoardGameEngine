@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boardgame Blueprint Studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='blueprint.css') }}">
+</head>
+<body>
+<div class="ide-shell">
+  <header class="ide-titlebar">
+    <div class="ide-brand">
+      <span class="brand-mark">BG</span>
+      <div><strong>Boardgame Blueprint Studio</strong><small>Graph-first visual scripting & physical component workshop</small></div>
+    </div>
+    <div class="ide-title-actions">
+      <a class="button ghost" href="/">Debugger</a>
+      <button class="button primary" id="bpNewGame">＋ بازی جدید</button>
+      <span class="status-pill online">V11.1 Layout Fixed</span>
+    </div>
+  </header>
+
+  <section class="ide-commandbar">
+    <label class="compact-field"><span>بازی</span><select id="bpGame"></select></label>
+    <label class="compact-field graph-selector"><span>Graph</span><select id="bpGraph"></select></label>
+    <button class="icon-button" id="bpSave" title="ذخیره Graph (Ctrl+S)">💾</button>
+    <button class="icon-button" id="bpUndo" title="Undo (Ctrl+Z)">↶</button>
+    <button class="icon-button" id="bpRedo" title="Redo (Ctrl+Y)">↷</button>
+    <button class="icon-button" id="bpCopy" title="Copy">⧉</button>
+    <button class="icon-button" id="bpPaste" title="Paste">▣</button>
+    <button class="icon-button" id="bpAutoLayout" title="Auto Layout">⌘</button>
+    <button class="icon-button" id="bpFit" title="Fit">⛶</button>
+    <span class="command-separator"></span>
+    <nav class="mode-tabs" aria-label="Studio mode">
+      <button class="mode-tab active" data-mode="design">Design</button>
+      <button class="mode-tab" data-mode="components">Components</button>
+      <button class="mode-tab" data-mode="play">Play</button>
+      <button class="mode-tab" data-mode="debug">Debug</button>
+    </nav>
+    <span id="bpStatus" class="bp-status">آماده</span>
+  </section>
+
+  <main class="ide-main">
+    <aside class="ide-explorer panel">
+      <div class="panel-title"><strong>Project Explorer</strong><button class="mini-btn" id="bpRefreshProject" title="Refresh">↻</button></div>
+      <input id="bpProjectSearch" class="panel-search" type="search" placeholder="جست‌وجوی پروژه…">
+      <div id="bpProjectTree" class="project-tree"></div>
+      <div class="explorer-footer">
+        <button class="button ghost full" id="bpNewGraph">＋ Graph جدید</button>
+        <button class="button ghost full" id="bpTogglePackage">⚙ Package / Variables</button>
+      </div>
+    </aside>
+
+    <section class="ide-center">
+      <div class="workspace-tabs">
+        <div id="bpBreadcrumb" class="breadcrumb"></div>
+        <div class="workspace-tools design-tools">
+          <button class="mini-btn" id="bpAlignLeft" title="Align Left">⇤</button>
+          <button class="mini-btn" id="bpAlignTop" title="Align Top">⇡</button>
+          <button class="mini-btn" id="bpDistributeH" title="Distribute Horizontally">⇔</button>
+          <button class="mini-btn" id="bpDistributeV" title="Distribute Vertically">⇕</button>
+          <button class="mini-btn" id="bpGroup" title="Comment Box from selection">▧</button>
+          <button class="mini-btn danger" id="bpDelete" disabled title="Delete">⌫</button>
+        </div>
+      </div>
+
+      <section id="bpGraphWorkspace" class="workspace-pane active">
+        <div id="bpDebugBar" class="debug-bar" hidden>
+          <span id="bpDebugState">Debugger غیرفعال</span>
+          <button class="button ghost" id="bpDebugEnable">فعال‌کردن Debug</button>
+          <button class="button ghost" id="bpDebugContinue">Continue</button>
+          <button class="button ghost" id="bpDebugStepInto">Step Into</button>
+          <button class="button ghost" id="bpDebugStepOver">Step Over</button>
+          <button class="button danger" id="bpDebugStop">Stop</button>
+        </div>
+        <div id="bpViewport" class="bp-viewport" tabindex="0">
+          <div id="bpWorld" class="bp-world">
+            <svg id="bpWires" class="bp-wires"></svg>
+            <div id="bpComments" class="bp-comments"></div>
+            <div id="bpNodes" class="bp-nodes"></div>
+          </div>
+          <div id="bpSelectionBox" class="selection-box" hidden></div>
+        </div>
+        <div class="canvas-hud"><span id="bpTitle">Blueprint</span><span id="bpStats">—</span><span id="bpZoomLabel">100%</span></div>
+      </section>
+
+      <section id="bpComponentWorkspace" class="workspace-pane component-workshop">
+        <div class="component-sidebar">
+          <div class="panel-title"><strong>Component Library</strong><button class="mini-btn" id="componentAdd">＋</button></div>
+          <input id="componentSearch" class="panel-search" type="search" placeholder="Board, Deck, Dice…">
+          <div class="component-type-filter" id="componentTypeFilter"></div>
+          <div id="componentList" class="component-list"></div>
+          <button class="button primary full" id="componentSave">ذخیره کتابخانه المان‌ها</button>
+        </div>
+        <div class="component-editor">
+          <div class="component-editor-head">
+            <div><h2 id="componentEditorTitle">یک المان انتخاب کن</h2><p>ظاهر، محل، ساختار فیزیکی و محتویات را تعریف کن.</p></div>
+            <div><button class="button ghost" id="componentDuplicate">Duplicate</button><button class="button danger" id="componentDelete">حذف</button></div>
+          </div>
+          <form id="componentForm" class="component-form"></form>
+        </div>
+        <aside class="component-preview-panel">
+          <div class="panel-title"><strong>Live Preview</strong><span class="badge" id="componentPreviewType">—</span></div>
+          <div id="componentPreview" class="component-preview"></div>
+          <div class="component-graph-actions">
+            <button class="button ghost full" id="componentAddRefNode">ورود به Graph به‌صورت Reference</button>
+            <button class="button ghost full" id="componentAddSpawnNode">ورود به Graph به‌صورت Spawn</button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="bpPlayWorkspace" class="workspace-pane play-workspace">
+        <div class="play-toolbar">
+          <label><span>تعداد بازیکن آزمایشی</span><input id="playPlayerCount" type="number" min="1" max="12" value="2"></label>
+          <label><span>نمای بازیکن</span><select id="playViewer"><option value="1">Player 1</option></select></label>
+          <button class="button primary" id="playCreateGame">ساخت بازی آزمایشی</button>
+          <button class="button ghost" id="playRefresh">Refresh Preview</button>
+          <button class="button danger" id="playReset">Reset</button>
+        </div>
+        <div class="device-preview-wrap">
+          <div class="device-switch"><button class="active" data-device="mobile">Mobile</button><button data-device="desktop">Desktop</button><button data-device="telegram">Telegram Mini App</button></div>
+          <div id="playDevice" class="device-frame mobile"><iframe id="playFrame" title="Player View Preview" src="/miniapp?user_id=1"></iframe></div>
+        </div>
+      </section>
+    </section>
+
+    <aside class="ide-inspector panel">
+      <div class="panel-title"><strong>Inspector</strong><span id="inspectorKind" class="badge">—</span></div>
+      <div id="bpInspector" class="inspector-body empty-state">یک Node، Wire، Variable یا Component را انتخاب کن.</div>
+      <div class="node-docs" id="bpNodeDocs"></div>
+    </aside>
+  </main>
+
+  <section class="ide-bottom panel" id="bpBottomPanel">
+    <div class="bottom-tabs">
+      <button class="active" data-bottom="problems">Problems <span id="problemCount">0</span></button>
+      <button data-bottom="console">Console</button>
+      <button data-bottom="history">History</button>
+      <button data-bottom="tests">Tests</button>
+      <button class="bottom-collapse" id="bpCollapseBottom">⌄</button>
+    </div>
+    <div id="bottomProblems" class="bottom-content active"><div id="bpProblems" class="problem-list"></div></div>
+    <div id="bottomConsole" class="bottom-content"><pre id="bpConsole">Blueprint IDE ready.</pre></div>
+    <div id="bottomHistory" class="bottom-content"><div class="history-toolbar"><button class="button ghost" id="historyRefresh">Refresh</button></div><div id="bpHistory" class="history-list"></div></div>
+    <div id="bottomTests" class="bottom-content"><div class="test-toolbar"><button class="button primary" id="runTests">اجرای تست‌های پروژه</button></div><div id="bpTests" class="test-list"></div></div>
+  </section>
+</div>
+
+<div id="bpContextMenu" class="context-menu" hidden>
+  <input id="contextNodeSearch" type="search" placeholder="Search nodes…">
+  <div id="contextNodeResults"></div>
+</div>
+
+<div id="bpPackagePanel" class="drawer" hidden>
+  <div class="drawer-backdrop" data-close-drawer></div>
+  <section class="drawer-card panel">
+    <div class="drawer-head"><div><h2>Package Editor</h2><p>Phase، Turn، Action و Variableها</p></div><button class="icon-button" id="bpClosePackage">✕</button></div>
+    <div id="bpPackageEditor" class="package-editor"></div>
+    <div class="drawer-actions"><button class="button ghost" id="bpRefactor">Rename / Refactor</button><button class="button primary" id="bpSavePackage">ذخیره Package</button></div>
+  </section>
+</div>
+
+<div id="bpNewGameModal" class="bp-modal" hidden>
+  <div class="bp-modal-backdrop" data-close-new-game></div>
+  <section class="card bp-modal-card" role="dialog" aria-modal="true" aria-labelledby="bpNewGameTitle">
+    <div class="bp-modal-head"><div><div class="eyebrow">NEW BLUEPRINT GAME</div><h2 id="bpNewGameTitle">ساخت بازی جدید</h2><p>فایل‌ها، لابی و Component Library اولیه ساخته می‌شوند.</p></div><button class="button ghost" id="bpCloseNewGame">✕</button></div>
+    <form id="bpNewGameForm" class="bp-new-game-form">
+      <label class="wide"><span>نام نمایشی بازی</span><input id="newGameTitle" required maxlength="80" placeholder="مثلاً مسابقه گنج"></label>
+      <label><span>شناسه فنی</span><input id="newGameId" required maxlength="48" dir="ltr" placeholder="treasure_race"></label>
+      <label><span>Template</span><select id="newGameTemplate"><option value="lobby_starter">Lobby Starter</option></select></label>
+      <label><span>حداقل بازیکن</span><input id="newGameMin" type="number" min="1" max="50" value="2"></label>
+      <label><span>حداکثر بازیکن</span><input id="newGameMax" type="number" min="1" max="50" value="8"></label>
+      <label class="check-row"><input id="newGameAutoJoin" type="checkbox" checked><span>میزبان خودکار وارد لابی شود</span></label>
+      <label class="wide"><span>توضیح کوتاه</span><textarea id="newGameDescription" rows="3"></textarea></label>
+      <div class="bp-lobby-preview wide"><strong>ساخت خودکار</strong><div class="bp-created-grid"><span>Phase: lobby</span><span>Turn: lobby_turn</span><span>Action: join_game</span><span>Action: start_game</span><span>Phase: playing</span><span>Turn: play_turn</span><span>Phase: ended</span><span>components.json</span></div></div>
+      <div class="bp-modal-actions wide"><button class="button ghost" type="button" id="bpCancelNewGame">انصراف</button><button class="button primary" type="submit" id="bpCreateGameSubmit">ساخت و بازکردن بازی</button></div>
+    </form>
+  </section>
+</div>
+
+<div id="bpToast" class="toast"></div>
+<script src="{{ url_for('static', filename='blueprint.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+{
+  "graph_id": "investigate_target",
+  "title": "Detective Investigation",
+  "kind": "action",
+  "version": "1.0",
+  "input_types": {},
+  "output_types": {},
+  "notes": "Blueprint-first Mafia flow",
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Investigation",
+      "position": {
+        "x": 40,
+        "y": 180
+      },
+      "config": {
+        "action_id": "investigate_target"
+      }
+    },
+    {
+      "id": "target",
+      "type_id": "data.payload_get",
+      "title": "Get Target",
+      "position": {
+        "x": 260,
+        "y": 20
+      },
+      "config": {
+        "key": "target_player"
+      }
+    },
+    {
+      "id": "record",
+      "type_id": "mafia.record_investigation",
+      "title": "Investigate",
+      "position": {
+        "x": 360,
+        "y": 180
+      },
+      "config": {}
+    },
+    {
+      "id": "resolve",
+      "type_id": "blueprint.call_subgraph",
+      "title": "Resolve Night",
+      "position": {
+        "x": 700,
+        "y": 180
+      },
+      "config": {
+        "graph_id": "resolve_night"
+      }
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1030,
+        "y": 180
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "record",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d1",
+      "kind": "data",
+      "source_node_id": "event",
+      "source_pin_id": "payload",
+      "target_node_id": "target",
+      "target_pin_id": "payload"
+    },
+    {
+      "id": "d2",
+      "kind": "data",
+      "source_node_id": "target",
+      "source_pin_id": "value",
+      "target_node_id": "record",
+      "target_pin_id": "target_player"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "record",
+      "source_pin_id": "then",
+      "target_node_id": "resolve",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "resolve",
+      "source_pin_id": "then",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="360" viewBox="0 0 240 360">
+  <defs><clipPath id="clip0"><rect x="60.00" y="68.00" width="120.00" height="52.00" rx="26.00" ry="26.00" fill="#fff"/></clipPath><clipPath id="clip1"><rect x="60.00" y="152.00" width="120.00" height="52.00" rx="26.00" ry="26.00" fill="#fff"/></clipPath><clipPath id="clip2"><rect x="60.00" y="236.00" width="120.00" height="52.00" rx="26.00" ry="26.00" fill="#fff"/></clipPath></defs>
+  <rect x="2" y="2" width="236" height="356" rx="16" ry="16" fill="#ffffff" stroke="#b7b7b7" stroke-width="2.5"/>
+  <rect x="8" y="8" width="224" height="344" rx="12" ry="12" fill="#ffffff"/>
+  <title>Three Open Red Oval</title>
+  <rect x="60.00" y="68.00" width="120.00" height="52.00" rx="26.00" ry="26.00" fill="#ffffff"/><rect x="60.00" y="68.00" width="120.00" height="52.00" rx="26.00" ry="26.00" fill="none" stroke="#e5473b" style="stroke-linejoin:round;stroke-linecap:round;stroke-width:5;"/><rect x="60.00" y="152.00" width="120.00" height="52.00" rx="26.00" ry="26.00" fill="#ffffff"/><rect x="60.00" y="152.00" width="120.00" height="52.00" rx="26.00" ry="26.00" fill="none" stroke="#e5473b" style="stroke-linejoin:round;stroke-linecap:round;stroke-width:5;"/><rect x="60.00" y="236.00" width="120.00" height="52.00" rx="26.00" ry="26.00" fill="#ffffff"/><rect x="60.00" y="236.00" width="120.00" height="52.00" rx="26.00" ry="26.00" fill="none" stroke="#e5473b" style="stroke-linejoin:round;stroke-linecap:round;stroke-width:5;"/>
+</svg>

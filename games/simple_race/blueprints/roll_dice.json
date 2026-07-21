@@ -1,0 +1,155 @@
+{
+  "graph_id": "roll_dice",
+  "title": "Roll Dice And Resolve Turn",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Roll Dice",
+      "position": {
+        "x": 60,
+        "y": 220
+      },
+      "config": {
+        "action_id": "roll_dice"
+      }
+    },
+    {
+      "id": "roll",
+      "type_id": "simple_race.roll_and_move",
+      "title": "Roll + Move",
+      "position": {
+        "x": 350,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "branch",
+      "type_id": "flow.branch",
+      "title": "Reached Finish?",
+      "position": {
+        "x": 680,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "end",
+      "type_id": "state.end_game",
+      "title": "End Race",
+      "position": {
+        "x": 1010,
+        "y": 100
+      },
+      "config": {}
+    },
+    {
+      "id": "next",
+      "type_id": "state.next_turn",
+      "title": "Next Player",
+      "position": {
+        "x": 1010,
+        "y": 350
+      },
+      "config": {}
+    },
+    {
+      "id": "done_win",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1320,
+        "y": 100
+      },
+      "config": {}
+    },
+    {
+      "id": "done_next",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1320,
+        "y": 350
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "roll",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "roll",
+      "source_pin_id": "then",
+      "target_node_id": "branch",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d1",
+      "kind": "data",
+      "source_node_id": "roll",
+      "source_pin_id": "has_winner",
+      "target_node_id": "branch",
+      "target_pin_id": "condition"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "branch",
+      "source_pin_id": "true",
+      "target_node_id": "end",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d2",
+      "kind": "data",
+      "source_node_id": "roll",
+      "source_pin_id": "winner_ids",
+      "target_node_id": "end",
+      "target_pin_id": "winner_ids"
+    },
+    {
+      "id": "d3",
+      "kind": "data",
+      "source_node_id": "roll",
+      "source_pin_id": "winner_text",
+      "target_node_id": "end",
+      "target_pin_id": "winner_text"
+    },
+    {
+      "id": "e4",
+      "kind": "exec",
+      "source_node_id": "branch",
+      "source_pin_id": "false",
+      "target_node_id": "next",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e5",
+      "kind": "exec",
+      "source_node_id": "end",
+      "source_pin_id": "then",
+      "target_node_id": "done_win",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e6",
+      "kind": "exec",
+      "source_node_id": "next",
+      "source_pin_id": "then",
+      "target_node_id": "done_next",
+      "target_pin_id": "exec"
+    }
+  ]
+}

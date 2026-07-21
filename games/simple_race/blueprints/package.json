@@ -1,0 +1,86 @@
+{
+  "game_id": "simple_race",
+  "title": "Simple Race Blueprint",
+  "version": "4.0",
+  "initial_phase_id": "lobby",
+  "phase_turns": {
+    "lobby": "lobby_turn",
+    "race": "race_turn",
+    "ended": null
+  },
+  "turn_actions": {
+    "lobby_turn": [
+      "join_game",
+      "start_game"
+    ],
+    "race_turn": [
+      "roll_dice"
+    ]
+  },
+  "game_defaults": {
+    "target_position": 20
+  },
+  "player_defaults": {
+    "position": 0
+  },
+  "actions": [
+    {
+      "id": "join_game",
+      "label": "➕ ورود به بازی",
+      "graph_id": "join_game",
+      "guard_ids": [
+        "game_not_started",
+        "actor_not_joined",
+        "capacity_available"
+      ]
+    },
+    {
+      "id": "start_game",
+      "label": "🚀 شروع بازی",
+      "graph_id": "start_game",
+      "guard_ids": [
+        "game_not_started",
+        "host_only",
+        "actor_joined",
+        "minimum_players"
+      ]
+    },
+    {
+      "id": "roll_dice",
+      "label": "🎲 تاس بریز",
+      "graph_id": "roll_dice",
+      "guard_ids": [
+        "actor_joined",
+        "current_player"
+      ]
+    }
+  ],
+  "graph_files": {
+    "join_game": "join_game.json",
+    "start_game": "start_game.json",
+    "roll_dice": "roll_dice.json"
+  },
+  "variables": [
+    {
+      "id": "target_position",
+      "label": "Target Position",
+      "data_type": "int",
+      "scope": "game",
+      "default": 20
+    },
+    {
+      "id": "position",
+      "label": "Player Position",
+      "data_type": "int",
+      "scope": "player",
+      "default": 0
+    },
+    {
+      "id": "last_die",
+      "label": "Last Die",
+      "data_type": "int",
+      "scope": "game",
+      "default": 0
+    }
+  ]
+}

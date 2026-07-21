@@ -1,0 +1,59 @@
+{
+  "graph_id": "join_game",
+  "title": "Join Checkers Player",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Join",
+      "position": {
+        "x": 70,
+        "y": 180
+      },
+      "config": {
+        "action_id": "join_game"
+      }
+    },
+    {
+      "id": "add",
+      "type_id": "player.add_actor",
+      "title": "Add Actor",
+      "position": {
+        "x": 370,
+        "y": 180
+      },
+      "config": {}
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 680,
+        "y": 180
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "add",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "add",
+      "source_pin_id": "then",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

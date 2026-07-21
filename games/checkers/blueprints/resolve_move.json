@@ -1,0 +1,286 @@
+{
+  "graph_id": "resolve_move",
+  "title": "Resolve Checkers Move",
+  "kind": "procedure",
+  "input_types": {
+    "destination": "square",
+    "captured_piece_id": "optional[string]",
+    "promoted": "bool",
+    "piece_id": "string"
+  },
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "input",
+      "type_id": "graph.input",
+      "title": "Move Result",
+      "position": {
+        "x": 40,
+        "y": 250
+      },
+      "config": {}
+    },
+    {
+      "id": "analyze",
+      "type_id": "checkers.analyze_resolution",
+      "title": "Analyze Outcome",
+      "position": {
+        "x": 330,
+        "y": 40
+      },
+      "config": {}
+    },
+    {
+      "id": "branch_jump",
+      "type_id": "flow.branch",
+      "title": "Continue Capture?",
+      "position": {
+        "x": 420,
+        "y": 250
+      },
+      "config": {}
+    },
+    {
+      "id": "multi",
+      "type_id": "checkers.require_multi_jump",
+      "title": "Lock Same Piece",
+      "position": {
+        "x": 760,
+        "y": 90
+      },
+      "config": {}
+    },
+    {
+      "id": "branch_end",
+      "type_id": "flow.branch",
+      "title": "Game Over?",
+      "position": {
+        "x": 760,
+        "y": 340
+      },
+      "config": {}
+    },
+    {
+      "id": "finish",
+      "type_id": "checkers.finish_game",
+      "title": "Finish Game",
+      "position": {
+        "x": 1110,
+        "y": 260
+      },
+      "config": {}
+    },
+    {
+      "id": "next",
+      "type_id": "state.next_turn",
+      "title": "Next Turn",
+      "position": {
+        "x": 1110,
+        "y": 470
+      },
+      "config": {}
+    },
+    {
+      "id": "log_turn",
+      "type_id": "checkers.log_turn_changed",
+      "title": "Log New Turn",
+      "position": {
+        "x": 1420,
+        "y": 470
+      },
+      "config": {}
+    },
+    {
+      "id": "done_jump",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1110,
+        "y": 80
+      },
+      "config": {}
+    },
+    {
+      "id": "done_end",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1420,
+        "y": 260
+      },
+      "config": {}
+    },
+    {
+      "id": "done_next",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1740,
+        "y": 470
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "input",
+      "source_pin_id": "then",
+      "target_node_id": "branch_jump",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d1",
+      "kind": "data",
+      "source_node_id": "input",
+      "source_pin_id": "destination",
+      "target_node_id": "analyze",
+      "target_pin_id": "destination"
+    },
+    {
+      "id": "d2",
+      "kind": "data",
+      "source_node_id": "input",
+      "source_pin_id": "captured_piece_id",
+      "target_node_id": "analyze",
+      "target_pin_id": "captured_piece_id"
+    },
+    {
+      "id": "d3",
+      "kind": "data",
+      "source_node_id": "input",
+      "source_pin_id": "promoted",
+      "target_node_id": "analyze",
+      "target_pin_id": "promoted"
+    },
+    {
+      "id": "d4",
+      "kind": "data",
+      "source_node_id": "input",
+      "source_pin_id": "piece_id",
+      "target_node_id": "analyze",
+      "target_pin_id": "piece_id"
+    },
+    {
+      "id": "d5",
+      "kind": "data",
+      "source_node_id": "analyze",
+      "source_pin_id": "continue_jump",
+      "target_node_id": "branch_jump",
+      "target_pin_id": "condition"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "branch_jump",
+      "source_pin_id": "true",
+      "target_node_id": "multi",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d6",
+      "kind": "data",
+      "source_node_id": "analyze",
+      "source_pin_id": "destination",
+      "target_node_id": "multi",
+      "target_pin_id": "destination"
+    },
+    {
+      "id": "d7",
+      "kind": "data",
+      "source_node_id": "analyze",
+      "source_pin_id": "piece_id",
+      "target_node_id": "multi",
+      "target_pin_id": "piece_id"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "multi",
+      "source_pin_id": "then",
+      "target_node_id": "done_jump",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e4",
+      "kind": "exec",
+      "source_node_id": "branch_jump",
+      "source_pin_id": "false",
+      "target_node_id": "branch_end",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d8",
+      "kind": "data",
+      "source_node_id": "analyze",
+      "source_pin_id": "game_over",
+      "target_node_id": "branch_end",
+      "target_pin_id": "condition"
+    },
+    {
+      "id": "e5",
+      "kind": "exec",
+      "source_node_id": "branch_end",
+      "source_pin_id": "true",
+      "target_node_id": "finish",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d9",
+      "kind": "data",
+      "source_node_id": "analyze",
+      "source_pin_id": "winner_ids",
+      "target_node_id": "finish",
+      "target_pin_id": "winner_ids"
+    },
+    {
+      "id": "d10",
+      "kind": "data",
+      "source_node_id": "analyze",
+      "source_pin_id": "winner_text",
+      "target_node_id": "finish",
+      "target_pin_id": "winner_text"
+    },
+    {
+      "id": "d11",
+      "kind": "data",
+      "source_node_id": "analyze",
+      "source_pin_id": "reason",
+      "target_node_id": "finish",
+      "target_pin_id": "reason"
+    },
+    {
+      "id": "e6",
+      "kind": "exec",
+      "source_node_id": "finish",
+      "source_pin_id": "then",
+      "target_node_id": "done_end",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e7",
+      "kind": "exec",
+      "source_node_id": "branch_end",
+      "source_pin_id": "false",
+      "target_node_id": "next",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e8",
+      "kind": "exec",
+      "source_node_id": "next",
+      "source_pin_id": "then",
+      "target_node_id": "log_turn",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e9",
+      "kind": "exec",
+      "source_node_id": "log_turn",
+      "source_pin_id": "then",
+      "target_node_id": "done_next",
+      "target_pin_id": "exec"
+    }
+  ]
+}

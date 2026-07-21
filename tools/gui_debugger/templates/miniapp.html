@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <title>Boardgame Mini App Preview</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='miniapp.css', v='11.8.0') }}">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <main class="miniapp-shell" id="miniappShell">
+    <header class="miniapp-topbar">
+      <div>
+        <span class="connection-dot"></span>
+        <span id="connectionLabel">در حال اتصال…</span>
+      </div>
+      <div class="topbar-chips"><span class="build-chip" id="buildVersion">Engine UI 11.8.0</span><span class="viewer-chip" id="viewerChip">بازیکن —</span></div>
+    </header>
+
+    <section class="animation-toolbar" aria-label="تنظیمات انیمیشن">
+      <label>
+        <span>انیمیشن</span>
+        <select id="animationMode">
+          <option value="off">خاموش</option>
+          <option value="fast">سریع</option>
+          <option value="normal">عادی</option>
+          <option value="cinematic">سینمایی</option>
+        </select>
+      </label>
+      <button id="soundToggleButton" class="skip-animation-button" type="button" aria-pressed="true">🔊 صدا</button>
+      <button id="replayLastMoveButton" class="skip-animation-button" type="button" disabled>↻ آخرین حرکت</button>
+      <button id="skipAnimationButton" class="skip-animation-button" type="button">رد کردن</button>
+    </section>
+
+    <section class="animation-timeline-card" id="animationTimelineCard">
+      <div class="animation-timeline-heading">
+        <strong>Timeline انیمیشن</strong>
+        <span>برای بازپخش روی هر رویداد بزن</span>
+      </div>
+      <div id="animationTimeline" class="animation-timeline"></div>
+    </section>
+
+    <section id="screenContent" class="screen-content">
+      <div class="loading-card">در حال ساخت نمای بازیکن…</div>
+    </section>
+
+    <section class="action-dock" id="actionDock">
+      <div class="action-dock-title">
+        <strong>اکشن‌های تو</strong>
+        <span id="actionCount">۰</span>
+      </div>
+      <div id="miniActions" class="mini-actions"></div>
+    </section>
+
+    <section class="message-sheet">
+      <div class="sheet-heading">
+        <strong>پیام‌هایی که تو می‌بینی</strong>
+        <span>عمومی + خصوصی خودت</span>
+      </div>
+      <div id="visibleMessages" class="visible-messages"></div>
+    </section>
+  </main>
+
+  <div id="miniToast" class="mini-toast"></div>
+  <script>window.BOARDGAME_MINIAPP_MODE = {{ (api_mode|default('local'))|tojson }};</script>
+  <script src="{{ url_for('static', filename='miniapp.js', v='11.8.0') }}"></script>
+</body>
+</html>

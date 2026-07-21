@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boardgame Engine Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">LOCAL GRAPHICAL TEST ADAPTER</div>
+        <h1>Boardgame Engine Lab</h1>
+        <p>بازی را بدون تلگرام، با چند بازیکن فرضی و دکمه‌های واقعی اکشن تست کن.</p>
+      </div>
+      <div class="topbar-actions"><a class="button primary" href="/graph">Game Graph و Editor</a><div class="status-pill" id="serverStatus">در حال اتصال…</div></div>
+    </header>
+
+    <section class="card setup-card">
+      <div class="section-heading">
+        <div>
+          <span class="step">۱</span>
+          <h2>ساخت جلسه تست</h2>
+        </div>
+        <button class="button ghost danger" id="resetButton">ریست بازی</button>
+      </div>
+
+      <div class="setup-grid">
+        <label>
+          <span>بازی</span>
+          <select id="gameSelect"></select>
+        </label>
+        <label>
+          <span>تعداد بازیکن تستی</span>
+          <input id="playerCount" type="number" min="1" max="12" value="5">
+        </label>
+        <label>
+          <span>Random Seed</span>
+          <input id="seedInput" type="number" value="42">
+        </label>
+        <label class="switch-row">
+          <input id="autoJoin" type="checkbox" checked>
+          <span class="switch"></span>
+          <span>ورود خودکار همه بازیکن‌ها</span>
+        </label>
+        <label class="switch-row">
+          <input id="debugOnCreate" type="checkbox" checked>
+          <span class="switch"></span>
+          <span>ثبت Debug از شروع</span>
+        </label>
+        <button class="button primary" id="createButton">ساخت و اجرای بازی</button>
+      </div>
+    </section>
+
+    <main class="workspace">
+      <section class="card players-panel">
+        <div class="section-heading compact">
+          <div>
+            <span class="step">۲</span>
+            <h2>بازیکن اجراکننده</h2>
+          </div>
+        </div>
+        <p class="muted">روی یک بازیکن بزن؛ اکشن‌ها از دید همان بازیکن محاسبه می‌شوند.</p>
+        <div id="playersList" class="players-list empty-state">هنوز بازی ساخته نشده.</div>
+      </section>
+
+      <section class="card board-panel">
+        <div class="section-heading compact">
+          <div>
+            <span class="step">۳</span>
+            <h2>نمای همان بازیکن</h2>
+          </div>
+          <div class="phase-badges">
+            <span class="badge" id="phaseBadge">phase: —</span>
+            <span class="badge" id="turnBadge">turn: —</span>
+          </div>
+        </div>
+        <div class="miniapp-preview-toolbar">
+          <span>این قاب دقیقاً خروجی Player View را مثل Mini App نمایش می‌دهد.</span>
+          <a id="openMiniAppLink" class="button ghost" href="/miniapp?user_id=1" target="_blank">بازکردن تمام‌صفحه</a>
+        </div>
+        <div id="miniAppPlaceholder" class="public-board">یک بازی بساز تا نمای بازیکن اینجا دیده شود.</div>
+        <iframe id="miniAppFrame" class="miniapp-frame hidden" title="Telegram Mini App preview"></iframe>
+        <details class="state-details">
+          <summary>Admin Debug View — وضعیت کامل و محرمانه انجین</summary>
+          <pre id="rawState">{}</pre>
+        </details>
+      </section>
+
+      <section class="card actions-panel">
+        <div class="section-heading compact">
+          <div>
+            <span class="step">۴</span>
+            <h2>بازرسی اکشن‌های همین بازیکن</h2>
+          </div>
+        </div>
+        <p class="muted">اکشن‌های غیرمجاز هم دیده می‌شوند، اما دکمه‌شان غیرفعال است و علت را نشان می‌دهند.</p>
+        <div id="actionsList" class="actions-list empty-state">اکشنی برای نمایش وجود ندارد.</div>
+      </section>
+    </main>
+
+    <section class="lower-grid">
+      <section class="card events-panel">
+        <div class="section-heading compact">
+          <h2>رویدادهای بازی</h2>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="logs">Game Logs</button>
+          <button class="tab" data-tab="messages">Admin Outbox</button>
+        </div>
+        <div id="logsTab" class="tab-content active"></div>
+        <div id="messagesTab" class="tab-content"></div>
+      </section>
+
+      <section class="card debug-panel" id="debugPanel">
+        <div class="section-heading compact">
+          <div>
+            <h2>Debug Story</h2>
+            <p class="muted">توضیح خوانا + مسیر دقیق کد</p>
+          </div>
+          <div class="debug-controls">
+            <label class="switch-row small">
+              <input id="debugToggle" type="checkbox">
+              <span class="switch"></span>
+              <span>ثبت Debug</span>
+            </label>
+            <button class="button ghost" id="clearDebugButton">پاک‌کردن</button>
+            <button class="button ghost" id="hideDebugButton">مخفی‌کردن پنل</button>
+          </div>
+        </div>
+        <div id="debugList" class="debug-list empty-state">Debug خاموش است یا هنوز رویدادی ثبت نشده.</div>
+      </section>
+    </section>
+
+    <button id="showDebugButton" class="floating-debug hidden">نمایش پنل Debug</button>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

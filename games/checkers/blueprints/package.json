@@ -1,0 +1,109 @@
+{
+  "game_id": "checkers",
+  "title": "Checkers Blueprint",
+  "version": "4.0",
+  "initial_phase_id": "lobby",
+  "phase_turns": {
+    "lobby": "checkers_lobby_turn",
+    "playing": "checkers_turn",
+    "ended": null
+  },
+  "turn_actions": {
+    "checkers_lobby_turn": [
+      "join_game",
+      "start_game"
+    ],
+    "checkers_turn": [
+      "move_piece"
+    ]
+  },
+  "game_defaults": {
+    "board": {},
+    "color_by_user": {},
+    "forced_piece": null,
+    "move_number": 0,
+    "quiet_half_moves": 0,
+    "last_move": null
+  },
+  "player_defaults": {
+    "color": null
+  },
+  "actions": [
+    {
+      "id": "join_game",
+      "label": "➕ ورود به بازی",
+      "graph_id": "join_game",
+      "guard_ids": [
+        "game_not_started",
+        "actor_not_joined",
+        "capacity_available"
+      ]
+    },
+    {
+      "id": "start_game",
+      "label": "🚀 شروع چکرز",
+      "graph_id": "start_game",
+      "guard_ids": [
+        "game_not_started",
+        "host_only",
+        "actor_joined",
+        "exact_players"
+      ]
+    },
+    {
+      "id": "move_piece",
+      "label": "♟ حرکت مهره",
+      "graph_id": "move_piece",
+      "guard_ids": [
+        "actor_joined",
+        "current_player",
+        "checkers_has_legal_move"
+      ],
+      "input_specs": [
+        {
+          "id": "move_id",
+          "label": "حرکت مجاز",
+          "kind": "select",
+          "option_provider_id": "checkers_legal_moves"
+        }
+      ]
+    }
+  ],
+  "graph_files": {
+    "join_game": "join_game.json",
+    "start_game": "start_game.json",
+    "move_piece": "move_piece.json",
+    "resolve_move": "resolve_move.json"
+  },
+  "variables": [
+    {
+      "id": "move_number",
+      "label": "Move Number",
+      "data_type": "int",
+      "scope": "game",
+      "default": 0
+    },
+    {
+      "id": "quiet_half_moves",
+      "label": "Quiet Half Moves",
+      "data_type": "int",
+      "scope": "game",
+      "default": 0
+    },
+    {
+      "id": "forced_piece",
+      "label": "Forced Piece",
+      "data_type": "optional[string]",
+      "scope": "game",
+      "default": null
+    },
+    {
+      "id": "color",
+      "label": "Player Color",
+      "data_type": "optional[string]",
+      "scope": "player",
+      "default": null,
+      "private": false
+    }
+  ]
+}

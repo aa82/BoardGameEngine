@@ -1,0 +1,137 @@
+{
+  "graph_id": "vote_deal_three",
+  "title": "Unanimous Vote For Three More Cards",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Vote",
+      "position": {
+        "x": 60,
+        "y": 220
+      },
+      "config": {
+        "action_id": "vote_deal_three"
+      }
+    },
+    {
+      "id": "vote",
+      "type_id": "set.vote_deal_three",
+      "title": "Record Vote / Deal If Unanimous",
+      "position": {
+        "x": 360,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "branch",
+      "type_id": "flow.branch",
+      "title": "Game Ended?",
+      "position": {
+        "x": 720,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "end",
+      "type_id": "state.end_game",
+      "title": "End Game",
+      "position": {
+        "x": 1010,
+        "y": 100
+      },
+      "config": {}
+    },
+    {
+      "id": "done_end",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1280,
+        "y": 100
+      },
+      "config": {}
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1010,
+        "y": 340
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "vote",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "vote",
+      "source_pin_id": "then",
+      "target_node_id": "branch",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d1",
+      "kind": "data",
+      "source_node_id": "vote",
+      "source_pin_id": "game_ended",
+      "target_node_id": "branch",
+      "target_pin_id": "condition"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "branch",
+      "source_pin_id": "true",
+      "target_node_id": "end",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d2",
+      "kind": "data",
+      "source_node_id": "vote",
+      "source_pin_id": "winner_ids",
+      "target_node_id": "end",
+      "target_pin_id": "winner_ids"
+    },
+    {
+      "id": "d3",
+      "kind": "data",
+      "source_node_id": "vote",
+      "source_pin_id": "winner_text",
+      "target_node_id": "end",
+      "target_pin_id": "winner_text"
+    },
+    {
+      "id": "e4",
+      "kind": "exec",
+      "source_node_id": "end",
+      "source_pin_id": "then",
+      "target_node_id": "done_end",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e5",
+      "kind": "exec",
+      "source_node_id": "branch",
+      "source_pin_id": "false",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

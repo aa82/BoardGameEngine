@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boardgame-engine.local/schemas/player-view-1.1.json",
+  "title": "Boardgame Engine Player View 1.1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "game",
+    "viewer",
+    "phase",
+    "theme",
+    "components",
+    "actions",
+    "messages",
+    "events",
+    "meta"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.1"
+    },
+    "game": {
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      }
+    },
+    "viewer": {
+      "type": "object",
+      "required": [
+        "user_id",
+        "name",
+        "joined",
+        "is_host",
+        "alive"
+      ],
+      "properties": {
+        "user_id": {
+          "type": "integer"
+        },
+        "name": {
+          "type": "string"
+        },
+        "joined": {
+          "type": "boolean"
+        },
+        "is_host": {
+          "type": "boolean"
+        },
+        "alive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "phase": {
+      "type": "object"
+    },
+    "theme": {
+      "type": "object"
+    },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "allowed",
+          "needs_input",
+          "inputs",
+          "unavailable_reason"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "allowed": {
+            "type": "boolean"
+          },
+          "needs_input": {
+            "type": "boolean"
+          },
+          "inputs": {
+            "type": "array"
+          },
+          "unavailable_reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "messages": {
+      "type": "array"
+    },
+    "meta": {
+      "type": "object"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "event_id",
+          "type",
+          "payload"
+        ],
+        "properties": {
+          "event_id": {
+            "type": "integer"
+          },
+          "type": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

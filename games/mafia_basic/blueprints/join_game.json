@@ -1,0 +1,61 @@
+{
+  "graph_id": "join_game",
+  "title": "Join Mafia Game",
+  "kind": "action",
+  "version": "1.0",
+  "input_types": {},
+  "output_types": {},
+  "notes": "Blueprint-first Mafia flow",
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Join",
+      "position": {
+        "x": 50,
+        "y": 160
+      },
+      "config": {
+        "action_id": "join_game"
+      }
+    },
+    {
+      "id": "join",
+      "type_id": "player.add_actor",
+      "title": "Add Player",
+      "position": {
+        "x": 360,
+        "y": 160
+      },
+      "config": {}
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 680,
+        "y": 160
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "join",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "join",
+      "source_pin_id": "then",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

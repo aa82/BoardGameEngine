@@ -1,0 +1,97 @@
+{
+  "graph_id": "start_game",
+  "title": "Start SET Game",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Start",
+      "position": {
+        "x": 60,
+        "y": 220
+      },
+      "config": {
+        "action_id": "start_game"
+      }
+    },
+    {
+      "id": "start",
+      "type_id": "state.start_game",
+      "title": "Start Game",
+      "position": {
+        "x": 320,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "phase",
+      "type_id": "state.set_phase",
+      "title": "Set Playing Phase",
+      "position": {
+        "x": 560,
+        "y": 220
+      },
+      "config": {
+        "phase_id": "playing"
+      }
+    },
+    {
+      "id": "setup",
+      "type_id": "set.setup_table",
+      "title": "Deal Initial 12",
+      "position": {
+        "x": 840,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1110,
+        "y": 220
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "start",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "start",
+      "source_pin_id": "then",
+      "target_node_id": "phase",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "phase",
+      "source_pin_id": "then",
+      "target_node_id": "setup",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e4",
+      "kind": "exec",
+      "source_node_id": "setup",
+      "source_pin_id": "then",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

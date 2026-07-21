@@ -1,0 +1,182 @@
+{
+  "game_id": "mafia_basic",
+  "title": "Mafia Basic Blueprint",
+  "version": "4.0",
+  "initial_phase_id": "lobby",
+  "phase_turns": {
+    "lobby": "lobby_turn",
+    "night_mafia": "mafia_kill_turn",
+    "night_doctor": "doctor_turn",
+    "night_detective": "detective_turn",
+    "day_vote": "vote_turn",
+    "ended": null
+  },
+  "turn_actions": {
+    "lobby_turn": [
+      "join_game",
+      "start_game"
+    ],
+    "mafia_kill_turn": [
+      "choose_kill_target"
+    ],
+    "doctor_turn": [
+      "choose_save_target"
+    ],
+    "detective_turn": [
+      "investigate_target"
+    ],
+    "vote_turn": [
+      "vote_player"
+    ]
+  },
+  "variables": [
+    {
+      "id": "day",
+      "label": "Day",
+      "data_type": "int",
+      "scope": "game",
+      "default": 0
+    },
+    {
+      "id": "night",
+      "label": "Night",
+      "data_type": "int",
+      "scope": "game",
+      "default": 0
+    },
+    {
+      "id": "alive",
+      "label": "Alive",
+      "data_type": "bool",
+      "scope": "player",
+      "default": true
+    },
+    {
+      "id": "voted",
+      "label": "Voted",
+      "data_type": "bool",
+      "scope": "player",
+      "default": false
+    }
+  ],
+  "game_defaults": {
+    "day": 0,
+    "night": 0
+  },
+  "player_defaults": {
+    "alive": true,
+    "voted": false
+  },
+  "actions": [
+    {
+      "id": "join_game",
+      "label": "➕ ورود به بازی",
+      "graph_id": "join_game",
+      "guard_ids": [
+        "game_not_started",
+        "actor_not_joined",
+        "capacity_available"
+      ]
+    },
+    {
+      "id": "start_game",
+      "label": "🚀 شروع بازی",
+      "graph_id": "start_game",
+      "guard_ids": [
+        "game_not_started",
+        "host_only",
+        "actor_joined",
+        "minimum_players"
+      ]
+    },
+    {
+      "id": "choose_kill_target",
+      "label": "🔪 رأی شب مافیا",
+      "graph_id": "choose_kill_target",
+      "guard_ids": [
+        "actor_joined",
+        "alive",
+        "role:mafia",
+        "not_in_private_map:mafia_targets"
+      ],
+      "input_specs": [
+        {
+          "id": "target_player",
+          "label": "هدف پیشنهادی مافیا را انتخاب کن:",
+          "kind": "player",
+          "data_type": "player_id",
+          "option_provider_id": "mafia_kill_targets"
+        }
+      ]
+    },
+    {
+      "id": "choose_save_target",
+      "label": "🛡 انتخاب محافظت دکتر",
+      "graph_id": "choose_save_target",
+      "guard_ids": [
+        "actor_joined",
+        "alive",
+        "role:doctor",
+        "doctor_not_done"
+      ],
+      "input_specs": [
+        {
+          "id": "target_player",
+          "label": "یک بازیکن زنده را برای محافظت انتخاب کن:",
+          "kind": "player",
+          "data_type": "player_id",
+          "option_provider_id": "mafia_save_targets"
+        }
+      ]
+    },
+    {
+      "id": "investigate_target",
+      "label": "🔎 بررسی کارآگاه",
+      "graph_id": "investigate_target",
+      "guard_ids": [
+        "actor_joined",
+        "alive",
+        "role:detective",
+        "detective_not_done"
+      ],
+      "input_specs": [
+        {
+          "id": "target_player",
+          "label": "یک بازیکن زنده را بررسی کن:",
+          "kind": "player",
+          "data_type": "player_id",
+          "option_provider_id": "mafia_investigate_targets"
+        }
+      ]
+    },
+    {
+      "id": "vote_player",
+      "label": "🗳 ثبت رأی روز",
+      "graph_id": "vote_player",
+      "guard_ids": [
+        "actor_joined",
+        "alive",
+        "player_flag_false:voted"
+      ],
+      "input_specs": [
+        {
+          "id": "target_player",
+          "label": "به حذف چه کسی رأی می‌دهی؟",
+          "kind": "player",
+          "data_type": "player_id",
+          "option_provider_id": "mafia_vote_targets"
+        }
+      ]
+    }
+  ],
+  "graph_files": {
+    "join_game": "join_game.json",
+    "start_game": "start_game.json",
+    "choose_kill_target": "choose_kill_target.json",
+    "choose_save_target": "choose_save_target.json",
+    "investigate_target": "investigate_target.json",
+    "resolve_night": "resolve_night.json",
+    "vote_player": "vote_player.json",
+    "resolve_vote": "resolve_vote.json"
+  }
+}

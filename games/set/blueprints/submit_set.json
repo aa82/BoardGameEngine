@@ -1,0 +1,221 @@
+{
+  "graph_id": "submit_set",
+  "title": "Submit Three Cards During SET Window",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Submit Cards",
+      "position": {
+        "x": 60,
+        "y": 220
+      },
+      "config": {
+        "action_id": "submit_set"
+      }
+    },
+    {
+      "id": "get_a",
+      "type_id": "data.payload_get",
+      "title": "Get card_a",
+      "position": {
+        "x": 260,
+        "y": 60
+      },
+      "config": {
+        "key": "card_a"
+      }
+    },
+    {
+      "id": "get_b",
+      "type_id": "data.payload_get",
+      "title": "Get card_b",
+      "position": {
+        "x": 260,
+        "y": 160
+      },
+      "config": {
+        "key": "card_b"
+      }
+    },
+    {
+      "id": "get_c",
+      "type_id": "data.payload_get",
+      "title": "Get card_c",
+      "position": {
+        "x": 260,
+        "y": 260
+      },
+      "config": {
+        "key": "card_c"
+      }
+    },
+    {
+      "id": "resolve",
+      "type_id": "set.submit_claim",
+      "title": "Validate + Score/Penalty",
+      "position": {
+        "x": 520,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "branch",
+      "type_id": "flow.branch",
+      "title": "Game Ended?",
+      "position": {
+        "x": 860,
+        "y": 220
+      },
+      "config": {}
+    },
+    {
+      "id": "end",
+      "type_id": "state.end_game",
+      "title": "End Game",
+      "position": {
+        "x": 1140,
+        "y": 100
+      },
+      "config": {}
+    },
+    {
+      "id": "done_end",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1400,
+        "y": 100
+      },
+      "config": {}
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1140,
+        "y": 340
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "resolve",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "p1",
+      "kind": "data",
+      "source_node_id": "event",
+      "source_pin_id": "payload",
+      "target_node_id": "get_a",
+      "target_pin_id": "payload"
+    },
+    {
+      "id": "p2",
+      "kind": "data",
+      "source_node_id": "event",
+      "source_pin_id": "payload",
+      "target_node_id": "get_b",
+      "target_pin_id": "payload"
+    },
+    {
+      "id": "p3",
+      "kind": "data",
+      "source_node_id": "event",
+      "source_pin_id": "payload",
+      "target_node_id": "get_c",
+      "target_pin_id": "payload"
+    },
+    {
+      "id": "d1",
+      "kind": "data",
+      "source_node_id": "get_a",
+      "source_pin_id": "value",
+      "target_node_id": "resolve",
+      "target_pin_id": "card_a"
+    },
+    {
+      "id": "d2",
+      "kind": "data",
+      "source_node_id": "get_b",
+      "source_pin_id": "value",
+      "target_node_id": "resolve",
+      "target_pin_id": "card_b"
+    },
+    {
+      "id": "d3",
+      "kind": "data",
+      "source_node_id": "get_c",
+      "source_pin_id": "value",
+      "target_node_id": "resolve",
+      "target_pin_id": "card_c"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "resolve",
+      "source_pin_id": "then",
+      "target_node_id": "branch",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d4",
+      "kind": "data",
+      "source_node_id": "resolve",
+      "source_pin_id": "game_ended",
+      "target_node_id": "branch",
+      "target_pin_id": "condition"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "branch",
+      "source_pin_id": "true",
+      "target_node_id": "end",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "d5",
+      "kind": "data",
+      "source_node_id": "resolve",
+      "source_pin_id": "winner_ids",
+      "target_node_id": "end",
+      "target_pin_id": "winner_ids"
+    },
+    {
+      "id": "d6",
+      "kind": "data",
+      "source_node_id": "resolve",
+      "source_pin_id": "winner_text",
+      "target_node_id": "end",
+      "target_pin_id": "winner_text"
+    },
+    {
+      "id": "e4",
+      "kind": "exec",
+      "source_node_id": "end",
+      "source_pin_id": "then",
+      "target_node_id": "done_end",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e5",
+      "kind": "exec",
+      "source_node_id": "branch",
+      "source_pin_id": "false",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}
