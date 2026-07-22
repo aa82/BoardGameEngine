@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from copy import deepcopy
 from threading import Event, RLock, Thread
 from typing import Any
 
@@ -45,6 +46,66 @@ class GameRuntime:
         self._timer_stop = Event()
         self._timer_thread: Thread | None = None
 
+
+    @staticmethod
+    def _commit_snapshot_in_place(target: GameState, source: GameState) -> GameState:
+        """Commit a detached action snapshot without invalidating old references.
+
+        The transaction executes on ``source``.  After durable persistence has
+        succeeded we reconcile it into the already-published ``target`` object.
+        Older games and debugger code sometimes retain references to GameState,
+        PlayerState or EntityState instances, so replacing the object outright
+        would make those references stale even though the action succeeded.
+        """
+
+        def replace_container(dst: Any, src: Any) -> Any:
+            if isinstance(dst, dict) and isinstance(src, dict):
+                dst.clear()
+                dst.update(deepcopy(src))
+                return dst
+            if isinstance(dst, list) and isinstance(src, list):
+                dst[:] = deepcopy(src)
+                return dst
+            if isinstance(dst, set) and isinstance(src, set):
+                dst.clear()
+                dst.update(deepcopy(src))
+                return dst
+            return deepcopy(src)
+
+        # Preserve PlayerState identities for callers that hold a player object.
+        target_players = target.players
+        for user_id in list(target_players):
+            if user_id not in source.players:
+                del target_players[user_id]
+        for user_id, src_player in source.players.items():
+            dst_player = target_players.get(user_id)
+            if dst_player is None:
+                target_players[user_id] = deepcopy(src_player)
+                continue
+            for name, value in src_player.__dict__.items():
+                current = getattr(dst_player, name, None)
+                setattr(dst_player, name, replace_container(current, value))
+
+        # Preserve EntityState identities for renderers/debuggers that retain one.
+        target_entities = target.entities
+        for entity_id in list(target_entities):
+            if entity_id not in source.entities:
+                del target_entities[entity_id]
+        for entity_id, src_entity in source.entities.items():
+            dst_entity = target_entities.get(entity_id)
+            if dst_entity is None:
+                target_entities[entity_id] = deepcopy(src_entity)
+                continue
+            for name, value in src_entity.__dict__.items():
+                current = getattr(dst_entity, name, None)
+                setattr(dst_entity, name, replace_container(current, value))
+
+        for name, value in source.__dict__.items():
+            if name in {"players", "entities"}:
+                continue
+            current = getattr(target, name, None)
+            setattr(target, name, replace_container(current, value))
+        return target
 
     def _lock_for_chat(self, chat_id: int) -> RLock:
         """Return a stable per-game lock.
@@ -402,6 +463,7 @@ class GameRuntime:
         messages = self.get_visible_messages(chat_id, user_id)
         events = self.get_visible_presentation_events(chat_id, user_id)
         view = game_def.build_player_view(state, user_id, controls, messages, events)
+        view.setdefault("meta", {})["state_version"] = int(state.vars.get("_state_version", 0))
         if getattr(game_def, "uses_blueprint_runtime", False) and state.entities:
             components = view.setdefault("components", [])
             if not any(item.get("type") == "component_scene" for item in components if isinstance(item, dict)):
@@ -490,96 +552,91 @@ class GameRuntime:
             return self._perform_action_unlocked(chat_id, user_id, user_name, action_id, payload)
 
     def _perform_action_unlocked(self, chat_id: int, user_id: int, user_name: str, action_id: str, payload: dict[str, Any] | None = None) -> EngineResult:
-        payload = payload or {}
-        state = self.get_game(chat_id)
-        self._trace(state, "runtime", "GameRuntime.perform_action.start", {"user_id": user_id, "user_name": user_name, "action_id": action_id, "payload": payload})
-        if state is None:
+        payload = dict(payload or {})
+        original_state = self.get_game(chat_id)
+        self._trace(original_state, "runtime", "GameRuntime.perform_action.start", {"user_id": user_id, "user_name": user_name, "action_id": action_id, "payload": payload})
+        if original_state is None:
             return EngineResult(ok=False, message="هنوز بازی‌ای ساخته نشده.")
 
-        valid, message, game_def, phase_before, turn_before = self._validate_action(state, user_id, action_id)
+        command_id = str(payload.pop("command_id", "") or "").strip()
+        expected_raw = payload.pop("expected_state_version", None)
+        current_version = int(original_state.vars.get("_state_version", 0))
+        processed = original_state.vars.get("_processed_commands") or {}
+        if command_id and command_id in processed:
+            cached = processed[command_id]
+            return EngineResult(
+                ok=bool(cached.get("ok", True)),
+                message=str(cached.get("message") or "این درخواست قبلاً انجام شده است."),
+                state=original_state,
+                actions=self.get_actions_for_buttons(chat_id),
+            )
+        if expected_raw not in (None, "") and int(expected_raw) != current_version:
+            return EngineResult(
+                ok=False,
+                message="وضعیت بازی تغییر کرده است؛ صفحه تازه شد. اکشن را دوباره انجام بده.",
+                state=original_state,
+                actions=self.get_actions_for_buttons(chat_id),
+            )
+
+        valid, message, game_def, phase_before, turn_before = self._validate_action(original_state, user_id, action_id)
         if not valid:
-            return EngineResult(ok=False, message=message, state=state, actions=self.get_actions_for_buttons(chat_id))
+            return EngineResult(ok=False, message=message, state=original_state, actions=self.get_actions_for_buttons(chat_id))
 
         action = game_def.get_action(action_id)
         payload = action.apply_input_defaults(payload)
         if action.get_missing_input(payload) is not None:
             return self.request_input(chat_id, user_id, action_id)
 
+        # Every action runs on a detached snapshot. The live in-memory state is
+        # replaced only after validation, graph execution and durable save all
+        # succeed. This is the engine-wide transaction/rollback boundary.
+        state = deepcopy(original_state)
         ctx = self._ctx(state, actor_user_id=user_id, actor_name=user_name, payload=payload)
         payload_error = action.validate_payload(ctx, payload)
         if payload_error:
-            ctx.trace(
-                "runtime",
-                "GameRuntime.perform_action.invalid_payload",
-                {"action_id": action_id, "message": payload_error, "payload": payload},
-            )
-            return EngineResult(
-                ok=False,
-                message=payload_error,
-                state=state,
-                actions=self.get_actions_for_buttons(chat_id),
-            )
+            return EngineResult(ok=False, message=payload_error, state=original_state, actions=self.get_actions_for_buttons(chat_id))
         try:
             result = action.execute(ctx, payload)
+
+            graph = game_def.graph_definition()
+            if graph is not None:
+                applied_transitions = graph.apply_after_action(
+                    ctx, action, result, phase_before=phase_before, turn_before=turn_before,
+                )
+                ctx.trace("graph", "GameGraphDefinition.apply_after_action.end", {"game_id": game_def.game_id, "action_id": action.id, "transitions": applied_transitions})
+                turn_before.after_action(ctx, action, result)
+                phase_before.after_action(ctx, action, result)
+            else:
+                turn_before.after_action(ctx, action, result)
+                phase_before.after_action(ctx, action, result)
+            game_def.after_action(ctx, action, result)
         except ValueError as exc:
             message = str(exc) or "اجرای اکشن ممکن نبود."
-            ctx.trace(
-                "runtime",
-                "GameRuntime.perform_action.rule_error",
-                {"action_id": action_id, "message": message, "payload": payload},
-            )
-            return EngineResult(
-                ok=False,
-                message=message,
-                state=state,
-                actions=self.get_actions_for_buttons(chat_id),
-            )
+            return EngineResult(ok=False, message=message, state=original_state, actions=self.get_actions_for_buttons(chat_id))
+        except Exception as exc:
+            return EngineResult(ok=False, message=f"اکشن Rollback شد: {exc}", state=original_state, actions=self.get_actions_for_buttons(chat_id))
 
-        graph = game_def.graph_definition()
-        if graph is not None:
-            ctx.trace(
-                "graph",
-                "GameGraphDefinition.apply_after_action.start",
-                {"game_id": game_def.game_id, "action_id": action.id},
-            )
-            applied_transitions = graph.apply_after_action(
-                ctx,
-                action,
-                result,
-                phase_before=phase_before,
-                turn_before=turn_before,
-            )
-            ctx.trace(
-                "graph",
-                "GameGraphDefinition.apply_after_action.end",
-                {"game_id": game_def.game_id, "action_id": action.id, "transitions": applied_transitions},
-            )
-            # Hybrid extension hooks remain available for non-flow side effects.
-            # Converted games keep these methods empty so the graph is the
-            # authoritative owner of transitions.
-            ctx.trace("turn", f"{turn_before.__class__.__name__}.after_action.start", {"action_id": action.id, "hybrid_hook": True})
-            turn_before.after_action(ctx, action, result)
-            ctx.trace("turn", f"{turn_before.__class__.__name__}.after_action.end", {"action_id": action.id, "hybrid_hook": True})
-            ctx.trace("phase", f"{phase_before.__class__.__name__}.after_action.start", {"action_id": action.id, "hybrid_hook": True})
-            phase_before.after_action(ctx, action, result)
-            ctx.trace("phase", f"{phase_before.__class__.__name__}.after_action.end", {"action_id": action.id, "hybrid_hook": True})
-        else:
-            ctx.trace("turn", f"{turn_before.__class__.__name__}.after_action.start", {"action_id": action.id})
-            turn_before.after_action(ctx, action, result)
-            ctx.trace("turn", f"{turn_before.__class__.__name__}.after_action.end", {"action_id": action.id})
-
-            ctx.trace("phase", f"{phase_before.__class__.__name__}.after_action.start", {"action_id": action.id})
-            phase_before.after_action(ctx, action, result)
-            ctx.trace("phase", f"{phase_before.__class__.__name__}.after_action.end", {"action_id": action.id})
-
-        ctx.trace("game", f"{game_def.__class__.__name__}.after_action.start", {"action_id": action.id})
-        game_def.after_action(ctx, action, result)
-        ctx.trace("game", f"{game_def.__class__.__name__}.after_action.end", {"action_id": action.id})
-
-        self._trace(state, "runtime", "GameRuntime.perform_action.end", {"action_id": action_id, "phase_id": state.phase_id, "turn_id": state.turn_id})
         action_message = str(state.vars.pop("_action_message", "") or "")
-        self._commit(state, "action_performed")
-        return EngineResult(ok=True, message=action_message or f"{action.label} انجام شد", state=state, actions=self.get_actions_for_buttons(chat_id))
+        state.vars["_state_version"] = current_version + 1
+        if command_id:
+            history = dict(state.vars.get("_processed_commands") or {})
+            history[command_id] = {"ok": True, "message": action_message or f"{action.label} انجام شد", "state_version": current_version + 1}
+            # Preserve insertion order but cap persisted idempotency history.
+            while len(history) > 200:
+                history.pop(next(iter(history)))
+            state.vars["_processed_commands"] = history
+        self._trace(state, "runtime", "GameRuntime.perform_action.end", {"action_id": action_id, "phase_id": state.phase_id, "turn_id": state.turn_id})
+        try:
+            # Save before swapping the authoritative in-memory reference.
+            if self.store is not None:
+                self.store.save_state(state)
+        except Exception as exc:
+            return EngineResult(ok=False, message=f"ذخیره بازی شکست خورد و اکشن Rollback شد: {exc}", state=original_state, actions=self.get_actions_for_buttons(chat_id))
+        committed_state = self._commit_snapshot_in_place(original_state, state)
+        self.games_by_chat[chat_id] = committed_state
+        if self.realtime is not None:
+            self.realtime.publish(committed_state.chat_id, "action_performed", {"game_id": committed_state.game_id, "state_version": current_version + 1})
+        return EngineResult(ok=True, message=action_message or f"{action.label} انجام شد", state=committed_state, actions=self.get_actions_for_buttons(chat_id))
 
 
     def process_due_blueprint_timers(self) -> int:

@@ -56,7 +56,7 @@ def register_set_nodes(registry: NodeRegistry) -> None:
         output_pins=[exec_pin("then", "Then", "output")],
         executor=update_claim_selection,
         source="games/set/blueprint_nodes.py",
-        description="Stores the claimant's current card selection so every player can see it in real time.",
+        description="Stores the claimant's current selection and automatically validates it when the third card arrives.",
     ))
     registry.register(NodeTypeDefinition(
         type_id="set.submit_claim",
@@ -401,7 +401,22 @@ def update_claim_selection(ctx, node, inputs):
     ctx.state.vars["_action_message"] = "انتخاب برای بقیه بازیکنان هم به‌روزرسانی شد."
     ctx.log("set_claim_selection_updated", {"player_id": claimant_id, "selected": selected, "selection_revision": incoming_revision})
     ctx.emit_presentation_event("set_claim_selection_updated", {"player_id": claimant_id, "selected": selected, "selection_revision": incoming_revision})
-    return NodeExecutionResult(outputs={"ignored": False}, exec_output="then")
+
+    # The server is authoritative: the third unique card immediately resolves
+    # the claim.  There is no second confirmation action for the player.
+    if len(selected) == 3:
+        result = submit_claim(ctx, node, {
+            "card_a": selected[0],
+            "card_b": selected[1],
+            "card_c": selected[2],
+        })
+        outputs = dict(result.outputs or {})
+        outputs["auto_submitted"] = True
+        if outputs.get("game_ended"):
+            ctx.end_game(outputs.get("winner_ids") or [], str(outputs.get("winner_text") or ""))
+        return NodeExecutionResult(outputs=outputs, exec_output="then")
+
+    return NodeExecutionResult(outputs={"ignored": False, "auto_submitted": False}, exec_output="then")
 
 
 def _finish_failed_claim(ctx, user_id: int, reason: str):

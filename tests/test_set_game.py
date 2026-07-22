@@ -223,7 +223,7 @@ class SetGameTests(unittest.TestCase):
     def test_selection_revision_prevents_stale_overwrite(self):
         runtime = self.make_runtime(seed=2, player_count=2)
         state = self.call_set(runtime, user_id=1)
-        cards = list(state.vars["table_card_ids"][:3])
+        cards = list(state.vars["table_card_ids"][:2])
         newest = runtime.perform_action(4242, 1, "P1", "update_claim_selection", {
             "selected_card_ids": cards,
             "table_revision": state.vars["table_revision"],
@@ -255,6 +255,52 @@ class SetGameTests(unittest.TestCase):
         after_call = runtime.get_game(4242)
         self.assertEqual(after_call.vars["table_card_ids"], before_ids)
         self.assertEqual({card_id: after_call.entities[card_id].properties["placement"] for card_id in before_ids}, before)
+
+
+    def test_third_shared_selection_is_validated_automatically(self):
+        runtime = self.make_runtime(seed=2)
+        state = self.call_set(runtime)
+        combo = first_available_set(DummyCtx(state))
+        result = runtime.perform_action(4242, 1, "P1", "update_claim_selection", {
+            "selected_card_ids": combo,
+            "table_revision": state.vars["table_revision"],
+            "claim_token": state.vars["claim_token"],
+            "selection_revision": 3,
+        })
+        self.assertTrue(result.ok, msg=result.message)
+        self.assertIn("یک امتیاز گرفتی", result.message)
+        current = runtime.get_game(4242)
+        self.assertIsNone(current.vars["active_claim_user_id"])
+        self.assertEqual(current.players[1].vars["score"], 1)
+        self.assertEqual(current.vars["last_set_card_ids"], combo)
+        self.assertTrue(set(combo).isdisjoint(set(current.vars["table_card_ids"])))
+
+    def test_third_invalid_selection_is_penalized_automatically(self):
+        runtime = self.make_runtime(seed=2)
+        state = self.call_set(runtime)
+        combo = self.invalid_combo(state)
+        result = runtime.perform_action(4242, 1, "P1", "update_claim_selection", {
+            "selected_card_ids": combo,
+            "table_revision": state.vars["table_revision"],
+            "claim_token": state.vars["claim_token"],
+            "selection_revision": 3,
+        })
+        self.assertTrue(result.ok, msg=result.message)
+        self.assertIn("صفر", result.message)
+        current = runtime.get_game(4242)
+        self.assertIsNone(current.vars["active_claim_user_id"])
+        self.assertEqual(current.players[1].vars["score"], 0)
+
+    def test_set_scene_uses_auto_submit_without_confirmation_button(self):
+        runtime = self.make_runtime(seed=2)
+        self.call_set(runtime)
+        selection = next(item for item in self.scene(runtime)["interactions"] if item["kind"] == "selection")
+        self.assertTrue(selection["auto_submit"])
+        self.assertNotIn("submit_label", selection)
+        js = Path("tools/gui_debugger/static/miniapp.js").read_text(encoding="utf-8")
+        self.assertIn('data-auto-submit="${autoSubmit ? "1" : "0"}"', js)
+        self.assertIn('snapshot.autoSubmit', js)
+        self.assertIn('immediate:autoSubmit', js)
 
     def test_frontend_coalesces_rapid_taps_and_keeps_cards_stationary(self):
         js = Path("tools/gui_debugger/static/miniapp.js").read_text(encoding="utf-8")

@@ -1,5 +1,5 @@
 const tg = window.Telegram?.WebApp;
-const MINIAPP_BUILD_VERSION = "11.9.0";
+const MINIAPP_BUILD_VERSION = "12.0.0";
 if (tg) { tg.ready(); tg.expand(); }
 
 const params = new URLSearchParams(window.location.search);
@@ -21,6 +21,7 @@ let gameSocket = null;
 let socketRetryTimer = null;
 let socketRetryDelay = 700;
 let physicalSelection = { actionId:null, revision:null, claimToken:null, selected:[] };
+const physicalBoardZoom = new Map();
 let setCountdownTimer = null;
 let selectionSyncTimer = null;
 let selectionSyncInFlight = null;
@@ -128,6 +129,8 @@ function entityStyle(entity, board) {
   if (appearance.border_color) style.push(`border-color:${appearance.border_color}`);
   if (appearance.image_url) style.push(`background-image:url('${versionedAssetUrl(appearance.image_url).replaceAll("'", "%27")}')`);
   if (appearance.opacity != null) style.push(`opacity:${Number(appearance.opacity)}`);
+  if (appearance.shape === "hex") style.push("clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)");
+  if (appearance.shape === "circle") style.push("border-radius:50%");
   if (placement.z_index != null) style.push(`z-index:${Number(placement.z_index)}`);
   return style.join(";");
 }
@@ -152,7 +155,7 @@ function entityContent(entity) {
   if (entity.type === "counter") return `<strong>${escapeHtml(p.label || entity.id)}</strong><span class="physical-counter-value">${escapeHtml(p.value ?? 0)}</span>`;
   if (entity.type === "piece" || entity.type === "token" || entity.type === "marker") return `<span class="physical-piece-icon">${escapeHtml(a.icon || p.icon || "●")}</span><small>${escapeHtml(p.label || "")}</small>`;
   if (entity.type === "zone") return `<span class="physical-zone-label">${escapeHtml(p.label || entity.id)}</span>`;
-  if (entity.type === "tile") return `<span>${escapeHtml(a.icon || p.label || entity.id)}</span>`;
+  if (entity.type === "tile") return `<span class="physical-tile-icon">${escapeHtml(a.icon || "")}</span><strong class="physical-tile-label">${escapeHtml(p.label || entity.id)}</strong>${p.number ? `<b class="physical-number-token ${[6,8].includes(Number(p.number)) ? "red" : ""}">${escapeHtml(p.number)}</b>` : ""}`;
   return `<strong>${escapeHtml(p.label || entity.id)}</strong>`;
 }
 
@@ -194,9 +197,14 @@ function ensurePhysicalSelection(interaction) {
 }
 
 function renderPhysicalEntity(entity, board, selectionInteraction = null, sharedSelectedIds = []) {
+  const selectableIds = Array.isArray(selectionInteraction?.selectable_ids) ? selectionInteraction.selectable_ids.map(String) : null;
+  const selectableTag = String(selectionInteraction?.selectable_tag || "");
+  const typeMatches = !selectionInteraction?.selectable_type || entity.type === String(selectionInteraction.selectable_type);
+  const tagMatches = !selectableTag || (entity.tags || []).map(String).includes(selectableTag);
+  const idMatches = !selectableIds || selectableIds.includes(String(entity.id));
   const selectable = Boolean(
     selectionInteraction?.enabled
-    && entity.type === String(selectionInteraction.selectable_type || "card")
+    && typeMatches && tagMatches && idMatches
     && (!selectionInteraction.selectable_zone_id || entity.zone_id === selectionInteraction.selectable_zone_id)
   );
   const entityId = String(entity.id);
@@ -204,7 +212,7 @@ function renderPhysicalEntity(entity, board, selectionInteraction = null, shared
   const sharedIndex = sharedSelectedIds.map(String).indexOf(entityId);
   const sharedSelected = sharedIndex >= 0;
   const cls = [
-    "physical-entity", `physical-${escapeHtml(entity.type)}`,
+    "physical-entity", `physical-${escapeHtml(entity.type)}`, `physical-shape-${escapeHtml((entity.appearance || {}).shape || "default")}`,
     selectable ? "physical-selectable" : "", selected ? "physical-selected" : "",
     sharedSelected ? "physical-shared-selected" : "",
   ].filter(Boolean).join(" ");
@@ -240,15 +248,18 @@ function renderEngineInteraction(interaction) {
   }
 
   if (kind === "selection") {
+    const autoSubmit = Boolean(interaction.auto_submit);
     return `<div class="engine-interaction engine-selection-interaction" data-interaction-id="${id}"${deadlineAttr}
       data-interaction-action="${escapeHtml(interaction.action_id || "")}" data-input-ids="${escapeHtml((interaction.input_ids || []).join(","))}"
       data-min-selected="${Number(interaction.min_selected || 3)}" data-max-selected="${Number(interaction.max_selected || 3)}"
-      data-table-revision="${Number(interaction.table_revision || 0)}" data-claim-token="${escapeHtml(interaction.claim_token || "")}" data-sync-action="${escapeHtml(interaction.sync_action_id || "")}">
+      data-auto-submit="${autoSubmit ? "1" : "0"}"
+      data-table-revision="${Number(interaction.table_revision || 0)}" data-claim-token="${escapeHtml(interaction.claim_token || "")}" data-sync-action="${escapeHtml(interaction.sync_action_id || "")}"
+      data-selection-payload-id="${escapeHtml(interaction.selection_payload_id || "selected_card_ids")}" data-selection-noun="${escapeHtml(interaction.selection_noun || "کارت")}" data-extra-payload="${escapeHtml(JSON.stringify(interaction.extra_payload || {}))}">
       <div class="engine-interaction-copy"><strong>${escapeHtml(interaction.title || "انتخاب کارت")}</strong><span>${escapeHtml(interaction.help || "")}</span></div>
-      <div class="engine-selection-summary"><strong class="physical-selection-count">${physicalSelection.selected.length}/${Number(interaction.max_selected || 3)}</strong><span> کارت انتخاب شده</span></div>
+      <div class="engine-selection-summary"><strong class="physical-selection-count">${physicalSelection.selected.length}/${Number(interaction.max_selected || 3)}</strong><span> ${escapeHtml(interaction.selection_noun || "کارت")} انتخاب شده</span></div>
       ${deadline ? `<div class="set-claim-countdown" data-countdown>${remainingSeconds(deadline).toFixed(1)}</div>` : ""}
-      <div class="physical-selection-actions"><button type="button" class="physical-selection-clear">پاک کردن</button><button type="button" class="physical-selection-submit" data-loading-label="${escapeHtml(interaction.loading_label || "در حال بررسی…")}" disabled>${escapeHtml(interaction.submit_label || "ثبت انتخاب")}</button></div>
-      <div class="engine-interaction-feedback physical-selection-feedback" aria-live="polite">سه کارت را انتخاب کن.</div>
+      <div class="physical-selection-actions"><button type="button" class="physical-selection-clear">پاک کردن</button>${autoSubmit ? "" : `<button type="button" class="physical-selection-submit" data-loading-label="${escapeHtml(interaction.loading_label || "در حال بررسی…")}" disabled>${escapeHtml(interaction.submit_label || "ثبت انتخاب")}</button>`}</div>
+      <div class="engine-interaction-feedback physical-selection-feedback" aria-live="polite">${autoSubmit ? `با تکمیل انتخاب، نتیجه خودکار ثبت می‌شود.` : `${Number(interaction.min_selected || 1)} ${escapeHtml(interaction.selection_noun || "مورد")} را انتخاب کن.`}</div>
     </div>`;
   }
 
@@ -293,8 +304,10 @@ function renderComponentScene(component) {
     const attached = entities.filter(entity => entity.id !== board.id && boardFor(entity) === board.id && entity.render_self !== false);
     const background = a.image_url ? `background-image:url('${String(a.image_url).replaceAll("'", "%27")}')` : `background:${a.background || "linear-gradient(145deg,#24334b,#111b2b)"}`;
     const ratio = Number(a.aspect_ratio || p.aspect_ratio || 1.45);
-    return `<section class="physical-board-card"><div class="physical-board-head"><strong>${escapeHtml(p.label || board.id)}</strong><small>${attached.filter(item => item.type !== "zone").length} المان</small></div>
-      <div class="physical-board" data-entity-id="${escapeHtml(board.id)}" style="${background};aspect-ratio:${ratio}">${attached.map(entity => renderPhysicalEntity(entity, board, selectionInteraction, sharedSelectedIds)).join("")}</div></section>`;
+    const zoom = physicalBoardZoom.get(String(board.id)) || 1;
+    const zoomControls = component.allow_pan_zoom ? `<div class="physical-board-zoom-controls"><button type="button" data-board-zoom="out" data-board-id="${escapeHtml(board.id)}">−</button><span>${Math.round(zoom*100)}%</span><button type="button" data-board-zoom="in" data-board-id="${escapeHtml(board.id)}">+</button><button type="button" data-board-zoom="reset" data-board-id="${escapeHtml(board.id)}">↺</button></div>` : "";
+    return `<section class="physical-board-card"><div class="physical-board-head"><strong>${escapeHtml(p.label || board.id)}</strong><div>${zoomControls}<small>${attached.filter(item => item.type !== "zone").length} المان</small></div></div>
+      <div class="physical-board-viewport ${component.allow_pan_zoom ? "panzoom-enabled" : ""}"><div class="physical-board-zoom" style="width:${zoom*100}%"><div class="physical-board" data-entity-id="${escapeHtml(board.id)}" style="${background};aspect-ratio:${ratio}">${attached.map(entity => renderPhysicalEntity(entity, board, selectionInteraction, sharedSelectedIds)).join("")}</div></div></div></section>`;
   }).join("");
   const attachedIds = new Set();
   boards.forEach(board => entities.filter(entity => entity.id !== board.id && boardFor(entity) === board.id).forEach(entity => attachedIds.add(entity.id)));
@@ -306,9 +319,10 @@ function renderComponentScene(component) {
     if (entity.type === "card" && (entityById.get(entity.zone_id)?.type === "deck" || String(entity.zone_id || "").endsWith(":discard"))) return false;
     return true;
   });
-  const sceneClass = component.client_build ? " set-scene-card" : "";
-  const visibleObjectCount = component.client_build
-    ? entities.filter(item => item.type === "card").length
+  const sceneVariant = String(component.scene_variant || "").replace(/[^a-z0-9_-]/gi, "");
+  const sceneClass = sceneVariant ? ` ${sceneVariant}-scene-card` : "";
+  const visibleObjectCount = Number.isFinite(Number(component.visible_object_count))
+    ? Number(component.visible_object_count)
     : entities.filter(item => item.type !== "zone").length;
   return `<article class="component-card physical-scene-card${sceneClass}" data-engine-scene="1"><div class="physical-scene-head"><h2>${escapeHtml(component.title || "میز بازی")}</h2><span>${visibleObjectCount} شیء قابل نمایش</span></div>
     ${interactions.length ? `<div class="engine-interactions">${interactions.map(renderEngineInteraction).join("")}</div>` : ""}
@@ -333,6 +347,7 @@ function updatePhysicalSelectionUI(scene) {
   });
   const count = toolbar.querySelector(".physical-selection-count");
   if (count) count.textContent = `${physicalSelection.selected.length}/${maxSelected}`;
+  const autoSubmit = toolbar.dataset.autoSubmit === "1";
   const submit = toolbar.querySelector(".physical-selection-submit");
   if (submit) submit.disabled = timeLeft <= 0 || physicalSelection.selected.length < minSelected || submit.dataset.submitting === "1";
   const feedback = toolbar.querySelector(".physical-selection-feedback");
@@ -341,8 +356,10 @@ function updatePhysicalSelectionUI(scene) {
     feedback.textContent = timeLeft <= 0
       ? "زمان تمام شد؛ میز در حال آزادشدن است…"
       : physicalSelection.selected.length < minSelected
-        ? `${minSelected - physicalSelection.selected.length} کارت دیگر انتخاب کن.`
-        : "انتخاب کامل است؛ دکمه ثبت سه کارت را بزن.";
+        ? `${minSelected - physicalSelection.selected.length} ${toolbar.dataset.selectionNoun || "مورد"} دیگر انتخاب کن.`
+        : autoSubmit
+          ? `انتخاب کامل شد؛ سرور در حال ثبت خودکار است…`
+          : "انتخاب کامل است؛ دکمه ثبت سه کارت را بزن.";
   }
 }
 
@@ -376,10 +393,13 @@ function selectionSyncSnapshot(scene) {
   const toolbar = scene?.querySelector(".engine-selection-interaction");
   const actionId = String(toolbar?.dataset.syncAction || "");
   if (!toolbar || !actionId) return null;
+  const maxSelected = Number(toolbar.dataset.maxSelected || 3);
   return {
     actionId,
+    autoSubmit: toolbar.dataset.autoSubmit === "1" && physicalSelection.selected.length >= maxSelected,
     payload: {
-      selected_card_ids:[...physicalSelection.selected],
+      ...(() => { try { return JSON.parse(toolbar.dataset.extraPayload || "{}"); } catch (_) { return {}; } })(),
+      [String(toolbar.dataset.selectionPayloadId || "selected_card_ids")]:[...physicalSelection.selected],
       table_revision:Number(toolbar.dataset.tableRevision || 0),
       claim_token:String(toolbar.dataset.claimToken || ""),
       selection_revision:selectionClientRevision,
@@ -387,12 +407,13 @@ function selectionSyncSnapshot(scene) {
   };
 }
 
-function queuePhysicalSelectionSync(scene) {
+function queuePhysicalSelectionSync(scene, { immediate = false } = {}) {
   const snapshot = selectionSyncSnapshot(scene);
   if (!snapshot) return Promise.resolve(null);
   selectionSyncPending = snapshot;
   selectionDirty = true;
   clearTimeout(selectionSyncTimer);
+  if (immediate || snapshot.autoSubmit) return flushPhysicalSelectionSync();
   selectionSyncTimer = setTimeout(() => { void flushPhysicalSelectionSync(); }, 70);
   return Promise.resolve(null);
 }
@@ -404,7 +425,7 @@ async function flushPhysicalSelectionSync() {
   if (!snapshot) return null;
   selectionSyncPending = null;
   const sentRevision = Number(snapshot.payload.selection_revision || 0);
-  selectionSyncInFlight = performAction(snapshot.actionId, snapshot.payload, { silent:true, reload:false });
+  selectionSyncInFlight = performAction(snapshot.actionId, snapshot.payload, { silent:!snapshot.autoSubmit, reload:false });
   try {
     await selectionSyncInFlight;
   } finally {
@@ -413,7 +434,12 @@ async function flushPhysicalSelectionSync() {
       return flushPhysicalSelectionSync();
     }
     if (sentRevision >= selectionClientRevision) selectionDirty = false;
-    if (deferredRealtimeRefresh) {
+    if (snapshot.autoSubmit) {
+      physicalSelection = { actionId:null, revision:null, claimToken:null, selected:[] };
+      selectionDirty = false;
+      deferredRealtimeRefresh = false;
+      await loadView({ force:true });
+    } else if (deferredRealtimeRefresh) {
       deferredRealtimeRefresh = false;
       setTimeout(() => { void loadView({ force:true }); }, 0);
     }
@@ -431,7 +457,7 @@ async function waitForPhysicalSelectionSync() {
 
 function togglePhysicalSelection(scene, entity) {
   const toolbar = scene.querySelector(".engine-selection-interaction");
-  if (!toolbar || !entity) return;
+  if (!toolbar || !entity || toolbar.dataset.autoSubmitting === "1") return;
   const deadline = Number(toolbar.dataset.deadlineEpoch || 0);
   if (deadline && remainingSeconds(deadline) <= 0) return;
   const maxSelected = Number(toolbar.dataset.maxSelected || 3);
@@ -440,12 +466,22 @@ function togglePhysicalSelection(scene, entity) {
   const index = physicalSelection.selected.indexOf(entityId);
   if (index >= 0) physicalSelection.selected.splice(index, 1);
   else if (physicalSelection.selected.length < maxSelected) physicalSelection.selected.push(entityId);
-  else return toast(`حداکثر ${maxSelected} کارت می‌توانی انتخاب کنی.`, false);
+  else return toast(`حداکثر ${maxSelected} ${toolbar.dataset.selectionNoun || "مورد"} می‌توانی انتخاب کنی.`, false);
   selectionClientRevision += 1;
   selectionDirty = true;
   tg?.HapticFeedback?.selectionChanged?.();
   updatePhysicalSelectionUI(scene);
-  void queuePhysicalSelectionSync(scene);
+  const autoSubmit = toolbar.dataset.autoSubmit === "1" && physicalSelection.selected.length >= maxSelected;
+  if (autoSubmit) {
+    toolbar.dataset.autoSubmitting = "1";
+    scene.classList.add("selection-auto-submitting");
+    const feedback = toolbar.querySelector(".physical-selection-feedback");
+    if (feedback) {
+      feedback.dataset.locked = "1";
+      feedback.textContent = `انتخاب کامل شد؛ سرور در حال ثبت خودکار است…`;
+    }
+  }
+  void queuePhysicalSelectionSync(scene, { immediate:autoSubmit });
 }
 
 async function dispatchEngineAction(button, payload = {}) {
@@ -477,7 +513,7 @@ async function submitPhysicalSelection(button) {
   const feedback = toolbar.querySelector(".physical-selection-feedback");
   if (deadline && remainingSeconds(deadline) <= 0) return toast("زمان انتخاب تمام شده است.", false);
   if (physicalSelection.selected.length < Math.max(minSelected, inputIds.length)) {
-    toast(`ابتدا ${Math.max(minSelected, inputIds.length)} کارت انتخاب کن.`, false);
+    toast(`ابتدا ${Math.max(minSelected, inputIds.length)} ${toolbar.dataset.selectionNoun || "مورد"} انتخاب کن.`, false);
     return updatePhysicalSelectionUI(scene);
   }
   const payload = {
@@ -494,9 +530,22 @@ async function submitPhysicalSelection(button) {
 }
 
 function handleEngineInteractionClick(event) {
+  const zoomButton = event.target.closest?.("[data-board-zoom]");
+  if (zoomButton) {
+    event.preventDefault(); event.stopPropagation();
+    const boardId = String(zoomButton.dataset.boardId || "");
+    const mode = String(zoomButton.dataset.boardZoom || "reset");
+    let zoom = physicalBoardZoom.get(boardId) || 1;
+    zoom = mode === "in" ? Math.min(2.4, zoom + .2) : mode === "out" ? Math.max(.7, zoom - .2) : 1;
+    physicalBoardZoom.set(boardId, Number(zoom.toFixed(2)));
+    renderView(currentView);
+    return;
+  }
   const clear = event.target.closest?.(".physical-selection-clear");
   if (clear) {
     event.preventDefault(); event.stopPropagation();
+    const toolbar = clear.closest(".engine-selection-interaction");
+    if (toolbar?.dataset.autoSubmitting === "1") return;
     physicalSelection.selected = [];
     selectionClientRevision += 1;
     selectionDirty = true;
@@ -619,7 +668,15 @@ async function performAction(actionId, payload = {}, options = {}) {
     const endpoint = localPreviewMode ? "/api/action/perform" : "/api/miniapp/action";
     const data = await api(endpoint, {
       method:"POST",
-      body:JSON.stringify({ user_id:viewerId, chat_id:activeChatId || undefined, action_id:actionId, payload, init_data:telegramInitData }),
+      body:JSON.stringify({
+        user_id:viewerId, chat_id:activeChatId || undefined, action_id:actionId,
+        payload:{
+          ...payload,
+          command_id:(globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`),
+          expected_state_version:Number(currentView?.meta?.state_version ?? 0),
+        },
+        init_data:telegramInitData,
+      }),
     });
     if (!silent) toast(data.message, data.ok);
     if (reload) await loadView({ force: true });
@@ -887,6 +944,12 @@ class AnimationManager {
     } else if (event.type === "dice_rolled") {
       soundEngine.play("dice");
       await this.animateDice();
+    } else if (event.type === "catan_dice_rolled") {
+      soundEngine.play("dice");
+      await this.animateCatanDice();
+    } else if (event.type === "catan_game_finished") {
+      soundEngine.play("win");
+      await this.animateCatanFinished();
     } else if (event.type === "race_piece_moved") {
       await this.animateRaceMove(event.payload || {});
     }
@@ -977,6 +1040,26 @@ class AnimationManager {
     ], { duration:520, easing:"cubic-bezier(.2,.8,.2,1)" });
   }
 
+  async animateCatanDice() {
+    const dice = [...document.querySelectorAll(".catan-scene-card .physical-dice-face")];
+    await Promise.all(dice.map((element, index) => this.animate(element, [
+      { transform:"rotate(0deg) scale(.78)", opacity:.65 },
+      { transform:`rotate(${index ? -210 : 210}deg) scale(1.22)`, opacity:1, offset:.58 },
+      { transform:"rotate(0deg) scale(1)", opacity:1 },
+    ], { duration:520 + index * 70, easing:"cubic-bezier(.2,.8,.2,1)" })));
+  }
+
+  async animateCatanFinished() {
+    const board = document.querySelector(".catan-scene-card");
+    if (!board) return;
+    tg?.HapticFeedback?.notificationOccurred?.("success");
+    await this.animate(board, [
+      { boxShadow:"0 0 0 0 rgba(244,190,72,0)" },
+      { boxShadow:"0 0 0 5px rgba(244,190,72,.28),0 18px 58px rgba(244,190,72,.22)", offset:.5 },
+      { boxShadow:"0 0 0 0 rgba(244,190,72,0)" },
+    ], { duration:900, easing:"ease-in-out" });
+  }
+
   async animateRaceMove(payload) {
     const racer = document.querySelector(`[data-racer-id="${CSS.escape(String(payload.player_id || ""))}"]`);
     if (!racer) return;
@@ -1020,7 +1103,7 @@ function eventLabel(event) {
 }
 
 function renderAnimationTimeline(events) {
-  const playable = (events || []).filter(event => ["checkers_piece_moved","checkers_multi_jump_required","checkers_game_finished","dice_rolled","race_piece_moved"].includes(event.type));
+  const playable = (events || []).filter(event => ["checkers_piece_moved","checkers_multi_jump_required","checkers_game_finished","dice_rolled","race_piece_moved","catan_dice_rolled","catan_piece_placed","catan_robber_moved","catan_game_finished"].includes(event.type));
   lastReplayEvent = [...playable].reverse().find(event => event.type === "checkers_piece_moved") || playable.at(-1) || null;
   $("replayLastMoveButton").disabled = !lastReplayEvent;
   const container = $("animationTimeline");

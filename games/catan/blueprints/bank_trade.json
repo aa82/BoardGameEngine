@@ -1,0 +1,61 @@
+{
+  "graph_id": "bank_trade",
+  "title": "🏦 معامله با بانک/بندر",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On bank_trade",
+      "position": {
+        "x": 60,
+        "y": 180
+      },
+      "config": {
+        "action_id": "bank_trade"
+      }
+    },
+    {
+      "id": "dispatch",
+      "type_id": "catan.dispatch_action",
+      "title": "Validate and Execute",
+      "position": {
+        "x": 360,
+        "y": 180
+      },
+      "config": {
+        "action_id": "bank_trade"
+      }
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 680,
+        "y": 180
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "dispatch",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "dispatch",
+      "source_pin_id": "then",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

@@ -41,6 +41,8 @@ LOG_LABELS = {
     "checkers_piece_moved": "مهره چکرز حرکت کرد",
     "checkers_multi_jump_required": "ادامه مهره‌گیری اجباری شد",
     "checkers_turn_changed": "نوبت چکرز تغییر کرد",
+    "catan_action": "اکشن کاتان اجرا شد",
+    "catan_game_finished": "بازی کاتان پایان یافت",
 }
 
 

@@ -31,7 +31,7 @@ class _StateContext:
 class SetGame(BlueprintGameDefinition):
     game_id = "set"
     name = "SET Blueprint"
-    description = "SET with shared live selection, five-second claim window, non-negative scoring, and unanimous voting for three more cards."
+    description = "SET with shared live selection, automatic validation on the third card, a five-second claim window, non-negative scoring, and unanimous voting for three more cards."
     min_players = 1
     max_players = 6
     auto_join_host = True
@@ -285,14 +285,14 @@ class SetGame(BlueprintGameDefinition):
                     "selected_ids": shared_selected,
                     "selection_revision": int(state.vars.get("claim_selection_revision", 0)),
                     "title": "سه کارت SET را انتخاب کن",
-                    "help": "انتخاب‌هایت هم‌زمان برای همه بازیکنان نمایش داده می‌شود.",
+                    "help": "انتخاب‌هایت برای همه نمایش داده می‌شود و با انتخاب کارت سوم، نتیجه خودکار بررسی می‌شود.",
                     "input_ids": ["card_a", "card_b", "card_c"],
                     "selectable_type": "card",
                     "selectable_zone_id": TABLE_ZONE_ID,
                     "min_selected": 3,
                     "max_selected": 3,
-                    "submit_label": "ثبت سه کارت",
-                    "loading_label": "در حال بررسی…",
+                    "auto_submit": True,
+                    "loading_label": "در حال بررسی خودکار…",
                     "table_revision": revision,
                     "claim_token": str(state.vars.get("claim_token") or ""),
                     "deadline_epoch": deadline,
@@ -320,7 +320,9 @@ class SetGame(BlueprintGameDefinition):
         } if last_set_cards else None
         scene["interactions"] = interactions
         scene["handled_action_ids"] = ["call_set", "update_claim_selection", "submit_set", "vote_deal_three"]
-        scene["client_build"] = "11.9.0"
+        scene["scene_variant"] = "set"
+        scene["visible_object_count"] = len(allowed_card_ids)
+        scene["client_build"] = "11.10.0"
         return scene
 
     def render_public_state(self, state) -> str:

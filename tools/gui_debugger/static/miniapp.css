@@ -444,3 +444,48 @@ body.dragging-piece{touch-action:none;user-select:none}
     grid-template-rows:minmax(150px,150px) minmax(180px,180px);
   }
 }
+
+/* V11.10 automatic SET validation: freeze selection after the third card. */
+.selection-auto-submitting [data-physical-selectable]{pointer-events:none!important;cursor:progress!important}
+.selection-auto-submitting .physical-selection-clear{pointer-events:none;opacity:.55}
+
+/* V12 generic hex-board renderer and Catan presentation. */
+.physical-board-viewport{position:relative;width:100%;overflow:hidden;border-radius:16px}
+.physical-board-viewport.panzoom-enabled{overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.physical-board-zoom{position:relative;min-width:100%;transform-origin:top left}
+.physical-board-head>div{display:flex;align-items:center;gap:10px}
+.physical-board-zoom-controls{display:inline-flex;align-items:center;gap:4px;direction:ltr}
+.physical-board-zoom-controls button{width:28px;height:28px;border:1px solid rgba(255,255,255,.16);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;font:900 16px/1 inherit;cursor:pointer;touch-action:manipulation}
+.physical-board-zoom-controls span{min-width:42px;text-align:center;color:var(--hint);font-size:10px}
+.physical-shape-hex{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);border-radius:0!important;overflow:visible!important;display:grid!important;place-items:center;align-content:center;gap:2px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.24),0 5px 12px rgba(0,0,0,.25)}
+.physical-shape-hex::before{content:"";position:absolute;inset:5%;clip-path:inherit;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.physical-tile-icon{font-size:clamp(16px,2.4vw,30px);filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));line-height:1}
+.physical-tile-label{font-size:clamp(7px,.8vw,11px);color:rgba(20,30,38,.82);text-shadow:0 1px 0 rgba(255,255,255,.35)}
+.physical-number-token{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);width:25%;aspect-ratio:1;min-width:18px;display:grid;place-items:center;border-radius:50%;background:#f5e7bd;color:#24221c;border:1px solid rgba(55,41,22,.6);font:1000 clamp(9px,1.1vw,15px)/1 ui-monospace,Consolas,monospace;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.physical-number-token.red{color:#d51f32;border-color:#d51f32}
+.physical-shape-road_slot,.physical-shape-road{border-radius:999px!important;transform-origin:center center;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.physical-shape-settlement{clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%);border-radius:2px!important;box-shadow:0 3px 7px rgba(0,0,0,.55)}
+.physical-shape-city{clip-path:polygon(0 32%,28% 32%,28% 0,62% 0,62% 32%,100% 32%,100% 100%,0 100%);border-radius:2px!important;box-shadow:0 3px 8px rgba(0,0,0,.58)}
+.physical-shape-circle{border-radius:50%!important}
+.physical-entity[data-physical-selectable="1"]{cursor:pointer;outline:0}
+.physical-marker[data-physical-selectable="1"]{background:#ffe66f!important;border-color:#fff4ae!important;box-shadow:0 0 0 3px rgba(255,213,77,.36),0 0 14px rgba(255,213,77,.72)!important;opacity:1!important}
+.physical-tile[data-physical-selectable="1"]{filter:brightness(1.12) saturate(1.1);box-shadow:0 0 0 3px rgba(255,220,90,.72),0 8px 20px rgba(0,0,0,.38)!important}
+.physical-token{font-size:8px;text-align:center;overflow:hidden}
+.theme-catan .hero-card{background:linear-gradient(145deg,rgba(35,97,110,.92),rgba(100,72,34,.85))}
+.theme-catan .component-card{border-color:rgba(236,186,84,.2)}
+@media(max-width:620px){
+  .physical-board-viewport.panzoom-enabled .physical-board-zoom{min-width:660px}
+  .physical-board-head{align-items:flex-start;gap:8px}
+  .physical-board-head>div{align-items:flex-end;flex-direction:column}
+  .physical-number-token{min-width:16px}
+}
+
+/* V12 Catan scene isolation and layout-safe piece animation. */
+.catan-scene-card .engine-interactions{min-height:0;grid-template-rows:none}
+.theme-catan .physical-piece,
+.theme-catan .physical-token{transition:left .28s ease,top .28s ease,transform .28s ease,opacity .2s ease;will-change:left,top,transform}
+.theme-catan .physical-shape-road,
+.theme-catan .physical-shape-settlement,
+.theme-catan .physical-shape-city{animation:catan-piece-arrive .24s ease-out both}
+@keyframes catan-piece-arrive{from{opacity:.2;filter:brightness(1.8)}to{opacity:1;filter:none}}
+@media(prefers-reduced-motion:reduce){.theme-catan .physical-piece,.theme-catan .physical-token{transition:none}.theme-catan .physical-shape-road,.theme-catan .physical-shape-settlement,.theme-catan .physical-shape-city{animation:none}}

@@ -1,0 +1,99 @@
+{
+  "graph_id": "start_game",
+  "title": "🚀 شروع کاتان",
+  "kind": "procedure",
+  "input_types": {},
+  "output_types": {},
+  "nodes": [
+    {
+      "id": "event",
+      "type_id": "event.action",
+      "title": "On Start",
+      "position": {
+        "x": 60,
+        "y": 180
+      },
+      "config": {
+        "action_id": "start_game"
+      }
+    },
+    {
+      "id": "start",
+      "type_id": "state.start_game",
+      "title": "Start Game",
+      "position": {
+        "x": 300,
+        "y": 180
+      },
+      "config": {}
+    },
+    {
+      "id": "phase",
+      "type_id": "state.set_phase",
+      "title": "Enter Setup",
+      "position": {
+        "x": 540,
+        "y": 180
+      },
+      "config": {
+        "phase_id": "setup"
+      }
+    },
+    {
+      "id": "dispatch",
+      "type_id": "catan.dispatch_action",
+      "title": "Build Board",
+      "position": {
+        "x": 800,
+        "y": 180
+      },
+      "config": {
+        "action_id": "start_game"
+      }
+    },
+    {
+      "id": "done",
+      "type_id": "graph.output",
+      "title": "Done",
+      "position": {
+        "x": 1060,
+        "y": 180
+      },
+      "config": {}
+    }
+  ],
+  "connections": [
+    {
+      "id": "e1",
+      "kind": "exec",
+      "source_node_id": "event",
+      "source_pin_id": "then",
+      "target_node_id": "start",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e2",
+      "kind": "exec",
+      "source_node_id": "start",
+      "source_pin_id": "then",
+      "target_node_id": "phase",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e3",
+      "kind": "exec",
+      "source_node_id": "phase",
+      "source_pin_id": "then",
+      "target_node_id": "dispatch",
+      "target_pin_id": "exec"
+    },
+    {
+      "id": "e4",
+      "kind": "exec",
+      "source_node_id": "dispatch",
+      "source_pin_id": "then",
+      "target_node_id": "done",
+      "target_pin_id": "exec"
+    }
+  ]
+}

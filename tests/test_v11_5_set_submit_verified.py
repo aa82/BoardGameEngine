@@ -7,14 +7,14 @@ from tools.gui_debugger.app import create_app
 class EngineInteractionVerifiedTests(unittest.TestCase):
     def test_miniapp_assets_are_versioned_and_build_is_visible(self):
         template = Path("tools/gui_debugger/templates/miniapp.html").read_text(encoding="utf-8")
-        self.assertIn("miniapp.js', v='11.9.0'", template)
-        self.assertIn("miniapp.css', v='11.9.0'", template)
-        self.assertIn("Engine UI 11.9.0", template)
+        self.assertIn("miniapp.js', v='11.10.0'", template)
+        self.assertIn("miniapp.css', v='11.10.0'", template)
+        self.assertIn("Engine UI 11.10.0", template)
 
     def test_static_assets_disable_browser_cache(self):
         app = create_app()
         with app.test_client() as client:
-            response = client.get("/static/miniapp.js?v=11.9.0")
+            response = client.get("/static/miniapp.js?v=11.10.0")
         self.assertEqual(response.status_code, 200)
         self.assertIn("no-store", response.headers.get("Cache-Control", ""))
 

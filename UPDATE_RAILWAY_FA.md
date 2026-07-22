@@ -13,7 +13,7 @@
 ```bash
 git status
 git add -A
-git commit -m "Fix SET rapid taps and stable card layout"
+git commit -m "Auto validate SET after third card"
 git push origin main
 ```
 
@@ -24,11 +24,11 @@ git push origin main
 پس از Push، وارد Service پروژه شو و تب Deployments را باز کن. Deploy جدید باید خودکار ساخته شود. پس از Active شدن، Mini App را کامل ببند و دوباره باز کن. بالای صفحه باید نوشته باشد:
 
 ```text
-Engine UI 11.9.0
+Engine UI 11.10.0
 ```
 
 اگر Deploy خودکار شروع نشد، در Railway از Command Palette گزینه `Deploy Latest Commit` را اجرا کن یا وضعیت GitHub Autodeploy را در تنظیمات Service بررسی کن.
 
 ## داده‌های بازی
 
-Migration نسخه 11.9 خودکار است و دیتابیس موجود Railway را نگه می‌دارد. فایل دیتابیس محلی را داخل GitHub قرار نده.
+Migration نسخه 11.10 خودکار است و دیتابیس موجود Railway را نگه می‌دارد. فایل دیتابیس محلی را داخل GitHub قرار نده.

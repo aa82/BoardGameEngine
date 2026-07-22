@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 440" role="img" aria-label="mountains">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#818b96"/><stop offset="1" stop-color="#172b35" stop-opacity=".28"/></linearGradient><clipPath id="h"><polygon points="128,8 384,8 504,220 384,432 128,432 8,220"/></clipPath></defs>
+<g clip-path="url(#h)"><rect width="512" height="440" fill="url(#g)"/><path d="M20 400 L150 120 L245 305 L330 70 L500 400 Z" fill="#4f5965"/><path d="M105 220 L150 120 L194 218 L170 205 L150 230 L130 202 Z M275 170 L330 70 L390 180 L350 160 L330 190 L310 155 Z" fill="#eef3f6"/></g><polygon points="128,8 384,8 504,220 384,432 128,432 8,220" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="10"/></svg>

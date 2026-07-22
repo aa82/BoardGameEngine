@@ -1,3 +1,26 @@
+# Boardgame Engine V12 — Catan Base
+
+نسخه `12.0.0` بازی کامل کاتان پایه را به انجین پنج‌سطحی اضافه می‌کند. Board شامل ۱۹ Hex، ۵۴ رأس و ۷۲ یال با مختصات ثابت است و بازی از چیدمان مارپیچی تا تاس، تولید، راهزن، تجارت، Development Card، Longest Road، Largest Army و برد ۱۰ امتیازی را پوشش می‌دهد.
+
+اجرای سریع:
+
+```bash
+python -m pip install -r requirements.txt
+python -m tools.gui_debugger
+```
+
+مستندات V12:
+
+- `CHANGELOG_V12_FA.md`
+- `CATAN_ARCHITECTURE_FA.md`
+- `CATAN_LOCAL_RUN_FA.md`
+- `CATAN_RAILWAY_DEPLOY_FA.md`
+- `CATAN_TELEGRAM_FA.md`
+- `CATAN_TEST_REPORT_FA.md`
+- `CATAN_LIMITATIONS_FA.md`
+
+---
+
 # Boardgame Engine V11 — Boardgame IDE + Component Workshop
 
 V11 محیط Blueprint را به یک IDE کامل‌تر برای ساخت بردگیم تبدیل می‌کند و یک Component Workshop جدا برای طراحی Board، Zone، Piece، Card، Deck، Dice، Token و Counter اضافه می‌کند.
@@ -302,3 +325,7 @@ Fixed Blueprint Studio panel overlap, hidden debug bar rendering, bottom-panel s
 ## V11.7 Engine Interaction Layer
 
 نسخه V11.7 مسیر اجرای دکمه‌های Componentها را عمومی کرده است. بازی SET اکنون از Interactionهای استاندارد `action`، `selection`، `vote` و `status` استفاده می‌کند. رأی افزودن سه کارت فقط پس از موافقت تمام بازیکنان اجرا می‌شود و کارت‌های قدیمی/Discard شده دیگر روی Board ظاهر نمی‌شوند.
+
+## V11.10 — بررسی خودکار کارت سوم
+
+در بازی SET دیگر دکمه تأیید جداگانه وجود ندارد. پس از زدن `SET!`، انتخاب اول و دوم برای همه بازیکنان نمایش داده می‌شوند و انتخاب سوم مستقیماً روی سرور بررسی، امتیازدهی و نهایی می‌شود. جزئیات در `CHANGELOG_V11_10_FA.md` آمده است.

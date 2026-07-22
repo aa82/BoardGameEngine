@@ -1,0 +1,749 @@
+{
+  "game_id": "catan",
+  "title": "Catan Base Blueprint",
+  "version": "12.0.0",
+  "initial_phase_id": "lobby",
+  "phase_turns": {
+    "lobby": "lobby_turn",
+    "setup": "setup_turn",
+    "playing": "main_turn",
+    "ended": null
+  },
+  "turn_actions": {
+    "lobby_turn": [
+      "join_game",
+      "start_game"
+    ],
+    "setup_turn": [
+      "place_initial_settlement",
+      "place_initial_road",
+      "debug_force_dice",
+      "debug_give_resource"
+    ],
+    "main_turn": [
+      "roll_dice",
+      "move_robber",
+      "begin_build_road",
+      "begin_build_settlement",
+      "begin_build_city",
+      "cancel_build",
+      "place_road",
+      "place_settlement",
+      "place_city",
+      "buy_development",
+      "play_knight",
+      "play_road_building",
+      "accept_trade",
+      "reject_trade",
+      "cancel_trade",
+      "end_turn",
+      "steal_resource",
+      "discard_resources",
+      "bank_trade",
+      "create_trade_offer",
+      "counter_trade",
+      "finalize_trade",
+      "play_year_of_plenty",
+      "play_monopoly",
+      "debug_force_dice",
+      "debug_give_resource"
+    ]
+  },
+  "game_defaults": {
+    "state_schema_version": 1,
+    "game_definition_version": "12.0.0",
+    "board_seed": 0,
+    "rng_state": 1,
+    "board": {},
+    "normal_turn_order": [],
+    "setup_order": [],
+    "setup_index": 0,
+    "setup_step": "settlement",
+    "setup_anchor_vertex_id": null,
+    "turn_number": 0,
+    "turn_stage": "lobby",
+    "last_dice": [
+      0,
+      0
+    ],
+    "last_roll_total": 0,
+    "last_event_text": "برای شروع، بازیکنان وارد شوند و میزبان بازی را آغاز کند.",
+    "robber_hex_id": null,
+    "robber_previous_hex_id": null,
+    "pending_steal_candidates": [],
+    "pending_free_roads": 0,
+    "pending_year_of_plenty": 0,
+    "pending_trade": null,
+    "trade_counter": 0,
+    "bank_resources": {
+      "wood": 0,
+      "brick": 0,
+      "wool": 0,
+      "grain": 0,
+      "ore": 0
+    },
+    "development_deck": [],
+    "development_discard": [],
+    "longest_road_holder_id": null,
+    "largest_army_holder_id": null,
+    "winner_revealed_points": {},
+    "action_revision": 0,
+    "debug_force_dice": null
+  },
+  "player_defaults": {
+    "color_id": "",
+    "color_label": "",
+    "color_hex": "#cccccc",
+    "roads_left": 15,
+    "settlements_left": 5,
+    "cities_left": 4,
+    "played_knights": 0,
+    "has_longest_road": false,
+    "has_largest_army": false,
+    "longest_road_length": 0,
+    "visible_victory_points": 0,
+    "resource_card_count": 0,
+    "development_card_count": 0,
+    "has_played_dev_this_turn": false
+  },
+  "actions": [
+    {
+      "id": "join_game",
+      "label": "➕ ورود به بازی",
+      "graph_id": "join_game",
+      "guard_ids": [
+        "game_not_started",
+        "actor_not_joined",
+        "capacity_available"
+      ]
+    },
+    {
+      "id": "start_game",
+      "label": "🚀 شروع کاتان",
+      "graph_id": "start_game",
+      "guard_ids": [
+        "game_not_started",
+        "host_only",
+        "actor_joined",
+        "minimum_players"
+      ],
+      "input_specs": [
+        {
+          "id": "board_seed",
+          "label": "Seed اختیاری Board",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "id": "place_initial_settlement",
+      "label": "ساخت آبادی اولیه",
+      "graph_id": "place_initial_settlement",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "place_initial_road",
+      "label": "ساخت جاده اولیه",
+      "graph_id": "place_initial_road",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "roll_dice",
+      "label": "🎲 ریختن تاس",
+      "graph_id": "roll_dice",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "move_robber",
+      "label": "🥷 جابه‌جایی راهزن",
+      "graph_id": "move_robber",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "begin_build_road",
+      "label": "🛣 ساخت جاده",
+      "graph_id": "begin_build_road",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "begin_build_settlement",
+      "label": "🏠 ساخت آبادی",
+      "graph_id": "begin_build_settlement",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "begin_build_city",
+      "label": "🏙 ارتقای شهر",
+      "graph_id": "begin_build_city",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "cancel_build",
+      "label": "لغو انتخاب ساخت",
+      "graph_id": "cancel_build",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "place_road",
+      "label": "قرار دادن جاده",
+      "graph_id": "place_road",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "place_settlement",
+      "label": "قرار دادن آبادی",
+      "graph_id": "place_settlement",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "place_city",
+      "label": "قرار دادن شهر",
+      "graph_id": "place_city",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "buy_development",
+      "label": "🃏 خرید Development Card",
+      "graph_id": "buy_development",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "play_knight",
+      "label": "♞ بازی شوالیه",
+      "graph_id": "play_knight",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "play_road_building",
+      "label": "🛤 بازی راه‌سازی",
+      "graph_id": "play_road_building",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "accept_trade",
+      "label": "✅ پذیرش پیشنهاد",
+      "graph_id": "accept_trade",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "reject_trade",
+      "label": "❌ رد پیشنهاد",
+      "graph_id": "reject_trade",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "cancel_trade",
+      "label": "لغو معامله",
+      "graph_id": "cancel_trade",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "end_turn",
+      "label": "⏭ پایان نوبت",
+      "graph_id": "end_turn",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ]
+    },
+    {
+      "id": "steal_resource",
+      "label": "🎭 انتخاب قربانی",
+      "graph_id": "steal_resource",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "victim_id",
+          "label": "قربانی",
+          "kind": "select",
+          "data_type": "player_id",
+          "required": true,
+          "option_provider_id": "robber_victims"
+        }
+      ]
+    },
+    {
+      "id": "discard_resources",
+      "label": "🗑 دور ریختن کارت‌ها",
+      "graph_id": "discard_resources",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "wood",
+          "label": "چوب",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "brick",
+          "label": "آجر",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "wool",
+          "label": "پشم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "grain",
+          "label": "گندم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "ore",
+          "label": "سنگ معدن",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "id": "bank_trade",
+      "label": "🏦 معامله با بانک/بندر",
+      "graph_id": "bank_trade",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "give_resource",
+          "label": "منبع پرداختی",
+          "kind": "select",
+          "data_type": "string",
+          "required": true,
+          "option_provider_id": "resources"
+        },
+        {
+          "id": "receive_resource",
+          "label": "منبع دریافتی",
+          "kind": "select",
+          "data_type": "string",
+          "required": true,
+          "option_provider_id": "resources"
+        }
+      ]
+    },
+    {
+      "id": "create_trade_offer",
+      "label": "🤝 پیشنهاد معامله",
+      "graph_id": "create_trade_offer",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "target_user_id",
+          "label": "طرف معامله",
+          "kind": "select",
+          "data_type": "player_id",
+          "required": true,
+          "option_provider_id": "trade_targets"
+        },
+        {
+          "id": "give_wood",
+          "label": "می‌دهم: چوب",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "give_brick",
+          "label": "می‌دهم: آجر",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "give_wool",
+          "label": "می‌دهم: پشم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "give_grain",
+          "label": "می‌دهم: گندم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "give_ore",
+          "label": "می‌دهم: سنگ معدن",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_wood",
+          "label": "می‌خواهم: چوب",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_brick",
+          "label": "می‌خواهم: آجر",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_wool",
+          "label": "می‌خواهم: پشم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_grain",
+          "label": "می‌خواهم: گندم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_ore",
+          "label": "می‌خواهم: سنگ معدن",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "id": "counter_trade",
+      "label": "↔️ Counter Offer",
+      "graph_id": "counter_trade",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "give_wood",
+          "label": "می‌دهم: چوب",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "give_brick",
+          "label": "می‌دهم: آجر",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "give_wool",
+          "label": "می‌دهم: پشم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "give_grain",
+          "label": "می‌دهم: گندم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "give_ore",
+          "label": "می‌دهم: سنگ معدن",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_wood",
+          "label": "می‌خواهم: چوب",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_brick",
+          "label": "می‌خواهم: آجر",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_wool",
+          "label": "می‌خواهم: پشم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_grain",
+          "label": "می‌خواهم: گندم",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        },
+        {
+          "id": "want_ore",
+          "label": "می‌خواهم: سنگ معدن",
+          "kind": "number",
+          "data_type": "int",
+          "required": false,
+          "default": 0
+        }
+      ]
+    },
+    {
+      "id": "finalize_trade",
+      "label": "🔒 نهایی‌کردن معامله",
+      "graph_id": "finalize_trade",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "partner_id",
+          "label": "بازیکن منتخب",
+          "kind": "select",
+          "data_type": "player_id",
+          "required": true,
+          "option_provider_id": "accepted_trade_partners"
+        }
+      ]
+    },
+    {
+      "id": "play_year_of_plenty",
+      "label": "🌈 بازی سال فراوانی",
+      "graph_id": "play_year_of_plenty",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "resource_a",
+          "label": "منبع اول",
+          "kind": "select",
+          "data_type": "string",
+          "required": true,
+          "option_provider_id": "resources"
+        },
+        {
+          "id": "resource_b",
+          "label": "منبع دوم",
+          "kind": "select",
+          "data_type": "string",
+          "required": true,
+          "option_provider_id": "resources"
+        }
+      ]
+    },
+    {
+      "id": "play_monopoly",
+      "label": "👑 بازی انحصار",
+      "graph_id": "play_monopoly",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "resource",
+          "label": "نوع منبع",
+          "kind": "select",
+          "data_type": "string",
+          "required": true,
+          "option_provider_id": "resources"
+        }
+      ]
+    },
+    {
+      "id": "debug_force_dice",
+      "label": "🧪 تنظیم تاس تستی",
+      "graph_id": "debug_force_dice",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "die1",
+          "label": "تاس اول",
+          "kind": "number",
+          "data_type": "int",
+          "required": true
+        },
+        {
+          "id": "die2",
+          "label": "تاس دوم",
+          "kind": "number",
+          "data_type": "int",
+          "required": true
+        }
+      ]
+    },
+    {
+      "id": "debug_give_resource",
+      "label": "🧪 افزودن منبع تستی",
+      "graph_id": "debug_give_resource",
+      "guard_ids": [
+        "actor_joined",
+        "catan_allowed"
+      ],
+      "input_specs": [
+        {
+          "id": "target_user_id",
+          "label": "بازیکن",
+          "kind": "select",
+          "data_type": "player_id",
+          "required": true,
+          "option_provider_id": "all_players"
+        },
+        {
+          "id": "resource",
+          "label": "منبع",
+          "kind": "select",
+          "data_type": "string",
+          "required": true,
+          "option_provider_id": "resources"
+        },
+        {
+          "id": "amount",
+          "label": "تعداد",
+          "kind": "number",
+          "data_type": "int",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "graph_files": {
+    "join_game": "join_game.json",
+    "start_game": "start_game.json",
+    "place_initial_settlement": "place_initial_settlement.json",
+    "place_initial_road": "place_initial_road.json",
+    "roll_dice": "roll_dice.json",
+    "move_robber": "move_robber.json",
+    "begin_build_road": "begin_build_road.json",
+    "begin_build_settlement": "begin_build_settlement.json",
+    "begin_build_city": "begin_build_city.json",
+    "cancel_build": "cancel_build.json",
+    "place_road": "place_road.json",
+    "place_settlement": "place_settlement.json",
+    "place_city": "place_city.json",
+    "buy_development": "buy_development.json",
+    "play_knight": "play_knight.json",
+    "play_road_building": "play_road_building.json",
+    "accept_trade": "accept_trade.json",
+    "reject_trade": "reject_trade.json",
+    "cancel_trade": "cancel_trade.json",
+    "end_turn": "end_turn.json",
+    "steal_resource": "steal_resource.json",
+    "discard_resources": "discard_resources.json",
+    "bank_trade": "bank_trade.json",
+    "create_trade_offer": "create_trade_offer.json",
+    "counter_trade": "counter_trade.json",
+    "finalize_trade": "finalize_trade.json",
+    "play_year_of_plenty": "play_year_of_plenty.json",
+    "play_monopoly": "play_monopoly.json",
+    "debug_force_dice": "debug_force_dice.json",
+    "debug_give_resource": "debug_give_resource.json"
+  },
+  "variables": [],
+  "component_file": "components.json"
+}
